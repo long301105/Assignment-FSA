@@ -1,0 +1,98 @@
+/* Container tổng */
+.promo-container {
+  width: 100%;
+  padding: 56px 24px;
+  box-sizing: border-box;
+}
+
+/* Grid chính */
+.promo-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr; /* trái 7, phải 5 */
+  gap: 24px; /* khoảng trắng giữa trái và phải */
+  height: 320px;
+}
+
+/* Khung trái lớn */
+.promo-left {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Khung phải */
+.promo-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px; /* khoảng trắng giữa 2 khung trên/dưới */
+}
+
+/* Khung phải trên/dưới */
+.promo-right-top,
+.promo-right-bottom {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Ảnh chung */
+.promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Overlay đen mờ */
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+/* NEXT BUTTON */
+.promo-next {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.promo-next:hover {
+  background-color: rgba(0,0,0,0.7);
+}
+
+/* DOTS */
+.promo-dots {
+  position: absolute;
+  bottom: 1.5rem;   /* bottom-6 */
+  right: 1.5rem;    /* đặt bên phải */
+  display: flex;
+  gap: 0.10rem;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(4px);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  z-index: 50;
+}
+
+.promo-dot.active {
+  background-color: white;
+  transform: scale(1.25);
+}
+
+

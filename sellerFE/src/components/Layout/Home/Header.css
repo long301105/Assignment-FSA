@@ -1,0 +1,45 @@
+
+
+.main-header {
+    background: linear-gradient(90deg, #00b09b, #96c93d);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* LOGO */
+.logo-box {
+    width: 50px;
+    height: 50px;
+    background: white;
+    color: #00b09b;
+    font-weight: bold;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* NAV */
+.main-header__nav {
+    display: flex;
+    gap: 32px;
+}
+
+.main-header__nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.main-header__nav a:hover {
+    color: #4581f0;
+    transform: scale(1.1);
+}
