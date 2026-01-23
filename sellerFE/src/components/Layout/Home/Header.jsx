@@ -1,7 +1,24 @@
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Container from "../../Layout/Home/Container"
 import "./header.css"
 
-const Header = () => {
+const Header = ({ products }) => {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  // Hàm chuẩn hóa chuỗi: bỏ dấu, chuyển thường
+  const normalizeText = (text) => {
+    return text
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, ""); // loại bỏ dấu
+  };
+
+  // Filter sản phẩm theo search
+  const filteredProducts = products?.filter((p) =>
+    normalizeText(p.name).includes(normalizeText(search))
+  );
   return (
     <header className="main-header w-full">
       <Container className="flex items-center justify-between h-16">
@@ -23,8 +40,18 @@ const Header = () => {
 
         {/* ACTION */}
         <div className="flex gap-4 text-white">
-          <button>🔍</button>
-          <button>🛒</button>
+          <div className="search-bar">
+            <input
+              type="text"
+              placeholder="Tìm kiếm sản phẩm..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <button onClick={() => console.log("Search:", filteredProducts)}>🔍</button>
+          </div>
+          <div className="header-actions">
+            <button onClick={() => navigate("#")}>🛒</button>
+          </div>
         </div>
 
       </Container>

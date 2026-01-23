@@ -1,49 +1,44 @@
 /* Container tổng */
 .promo-container {
   width: 100%;
-  padding: 56px 24px;
+  max-width: 1200px; /* Giới hạn độ rộng tối đa để khung không quá to trên màn hình lớn */
+  margin: 0 auto;    /* Căn giữa toàn bộ khối */
+  padding: 10px;
   box-sizing: border-box;
 }
-
 /* Grid chính */
 .promo-grid {
   display: grid;
-  grid-template-columns: 7fr 5fr; /* trái 7, phải 5 */
-  gap: 24px; /* khoảng trắng giữa trái và phải */
-  height: 320px;
+  grid-template-columns: 2fr 1fr; /* Tỉ lệ khoảng 66% - 33% giống Shopee */
+  gap: 10px; /* Khoảng cách nhỏ hơn cho giống mẫu */
 }
-
-/* Khung trái lớn */
-.promo-left {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-/* Khung phải */
 .promo-right {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 16px; /* khoảng trắng giữa 2 khung trên/dưới */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Khung phải trên/dưới */
+.promo-left,
 .promo-right-top,
 .promo-right-bottom {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 4px;
+  
+  /* Ép khung theo tỉ lệ vàng của banner phụ (thường là 2:1 hoặc 8:3) */
+  aspect-ratio: 2 / 1; 
+  width: 100%; /* Chiều ngang ăn theo grid cha */
+  height: auto; /* Chiều cao tự tính dựa trên aspect-ratio */
 }
 
 /* Ảnh chung */
 .promo-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
+  object-fit: cover; /* Quan trọng: để ảnh lấp đầy khung đã ép mà không bị méo */
+  display: block;
 }
+
 
 /* Overlay đen mờ */
 .promo-overlay {
@@ -94,5 +89,6 @@
   background-color: white;
   transform: scale(1.25);
 }
+
 
 

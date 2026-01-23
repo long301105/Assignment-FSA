@@ -3,8 +3,8 @@ import { gsap } from "gsap"
 import "./Promo.css"
 
 const images = [
-  "https://images.unsplash.com/photo-1555041469-a586c61ea9bc",
-  "https://images.unsplash.com/photo-1540574163026-643ea20ade25"
+  "download.jfif",
+  "uu-dai-lon-giam-them-5-cho-san-pham-gia-dung-thu-hai-khi-mua-cung-mot-don-hang_aa857696.webp"
 ]
 
 export default function Promo() {
@@ -60,9 +60,9 @@ export default function Promo() {
           <img ref={imgRef} src={images[index]} className="promo-img" />
           <div className="promo-overlay"></div>
 
-          <div onClick={() => goTo((index + 1) % images.length)} className="promo-next">
+          {/* <div onClick={() => goTo((index + 1) % images.length)} className="promo-next">
                   →
-                </div>
+                </div> */}
                 <div className="promo-dots">
                   {images.map((_, i) => (
                     <button
@@ -85,14 +85,14 @@ export default function Promo() {
         <div className="promo-right">
           <div className="promo-right-top">
             <img
-              src="https://images.unsplash.com/photo-1540574163026-643ea20ade25"
+              src="R.jfif"
               className="promo-img"
             />
             <div className="promo-overlay"></div>
           </div>
           <div className="promo-right-bottom">
             <img
-              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc"
+              src="1_3c4ce90727d2464eb914744056212163_grande.png"
               className="promo-img"
             />
             <div className="promo-overlay"></div>
