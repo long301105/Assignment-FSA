@@ -54,10 +54,10 @@ public class JwtService {
         return role == null ? null : role.toString();
     }
 
-    public String extractUsername(String token) {
-        Object username = extractClaimsJws(token).get("username");
-        return username == null ? null : username.toString();
-    }
+//    public String extractUsername(String token) {
+//        Object username = extractClaimsJws(token).get("username");
+//        return username == null ? null : username.toString();
+//    }
 
     public boolean isTokenValid(String token) {
         try{

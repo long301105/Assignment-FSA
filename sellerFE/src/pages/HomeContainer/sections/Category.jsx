@@ -18,6 +18,30 @@ const Category = () => {
     {
       name: "Đồ Điện",
       img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
+    },
+    {
+      name: "Đồ Điện",
+      img: "978b9e4cb61c611aaaf58664fae133c5@resize_w320_nl.webp"
     }
   ];
 

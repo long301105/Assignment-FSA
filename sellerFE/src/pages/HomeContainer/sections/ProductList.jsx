@@ -18,7 +18,7 @@ const ProductList = () => {
               className="bg-white shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all duration-100 cursor-pointer flex flex-col h-full border border-transparent hover:border-orange-500 relative group"
             >
               {/* 1. Ảnh sản phẩm - Ép tỉ lệ vuông 1:1 */}
-              <div className="relative pt-[100%] overflow-hidden">
+              <div className="relative pt-[50%] overflow-hidden">
                 <img
                   src={`https://picsum.photos/400/400?random=${i}`}
                   alt="Product"
