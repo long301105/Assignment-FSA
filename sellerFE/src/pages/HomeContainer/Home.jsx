@@ -1,9 +1,10 @@
 import LayoutTop from "../../components/Layout/Home/LayoutTop"
 import HomeContent from '../../components/Layout/Home/HomeContent'
-const Home = () => {
+
+const Home = ({ onLogout }) => {
   return (
     <>
-      <LayoutTop />
+      <LayoutTop onLogout={onLogout} />
       <HomeContent />
     </>
   )

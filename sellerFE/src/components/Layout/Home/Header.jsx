@@ -1,11 +1,9 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Container from "../../Layout/Home/Container"
 import "./header.css"
 
 const Header = ({ products }) => {
   const [search, setSearch] = useState("");
-  const navigate = useNavigate();
 
   // Hàm chuẩn hóa chuỗi: bỏ dấu, chuyển thường
   const normalizeText = (text) => {
