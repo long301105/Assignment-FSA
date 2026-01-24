@@ -2,7 +2,6 @@ package com.product.productapi.service;
 
 import com.product.productapi.dto.request.ProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
-import com.product.productapi.entity.Product;
 
 import java.util.List;
 

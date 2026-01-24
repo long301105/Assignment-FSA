@@ -2,7 +2,6 @@ package com.product.productapi.controller;
 
 import com.product.productapi.dto.request.ProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
-import com.product.productapi.entity.Product;
 import com.product.productapi.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
