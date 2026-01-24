@@ -1,6 +1,7 @@
 /* Category.css */
 .category-section {
-  max-width: 1200px; /* Giới hạn độ rộng chuẩn Shopee */
+  max-width: 1200px;
+  height:17vh; /* Giới hạn độ rộng chuẩn Shopee */
   margin: 0 auto;    /* Ép toàn bộ khung nằm giữa màn hình */
   background-color: #fff;
   border: 1px solid #efefef;
@@ -20,7 +21,7 @@
   /* Khóa cứng 10 cột, mỗi cột chiếm 1 phần bằng nhau */
   grid-template-columns: repeat(10, 1fr); 
   /* Khóa cứng tối đa 2 hàng */
-  grid-template-rows: repeat(2, 150px);
+  /* grid-template-rows: repeat(2, 150px); */
   gap: 1px;
   background-color: #efefef; /* Tạo đường kẻ giữa các ô */
 }
@@ -38,7 +39,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 7px;
   text-align: center;
   transition: all 0.2s;
   height: 100%;
