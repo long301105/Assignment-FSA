@@ -33,6 +33,8 @@ const Header = ({ products }) => {
         <a>Tải ứng dụng</a>
       </div>
 
+      {/* navigate login ơ dây */}
+
       <div className="top-right">
         <a>Thông báo</a>
         <a>Hỗ trợ</a>
@@ -58,7 +60,7 @@ const Header = ({ products }) => {
         <div className="search-bar">
           <input
             type="text"
-            placeholder="Shopee bao ship 0Đ - Đăng ký ngay!"
+            placeholder="Free bao ship 0Đ - Đăng ký ngay!"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
