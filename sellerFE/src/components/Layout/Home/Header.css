@@ -1,74 +1,142 @@
-
-
-.main-header {
-    background: linear-gradient(90deg, #FF5722, #96c93d);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    
+/* ===== HEADER ROOT ===== */
+.shopee-header {
+  width: 100%;
+  background: linear-gradient(-180deg, #f53d2d, #f63);
+  color: #fff;
+  font-size: 13px;
 }
-.search-bar {
-  flex: 1;
-  max-width: 400px;
+
+/* ===== TOP BAR ===== */
+.header-top {
+  height: 34px;
   display: flex;
-  margin: 0 16px;
+  align-items: center;
 }
+
+.top-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+}
+
+.top-left a,
+.top-right a {
+  color: #fff;
+  margin: 0 6px;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.top-left span {
+  opacity: 0.6;
+}
+
+/* ===== MAIN HEADER ===== */
+.header-main {
+  padding: 16px 0;
+}
+
+.main-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.logo-box {
+  background: #fff;
+  color: #f53d2d;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== HEADER MIDDLE (LOGO + SEARCH) ===== */
+.header-middle {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 16px;
+}
+
+/* ===== SEARCH ===== */
+.search-wrapper {
+  flex: 1;
+  max-width: 840px; /* Chuẩn Shopee */
+}
+
+.search-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 2px;
+  overflow: hidden;
+  height: 40px;
+}
+
 .search-bar input {
   flex: 1;
-  padding: 6px 12px;
-  border-radius: 4px 0 0 4px;
   border: none;
   outline: none;
+  padding: 0 12px;
+  font-size: 14px;
 }
+
 .search-bar button {
-  padding: 6px 12px;
-
-  border: none;
-  border-radius: 0 4px 4px 0;
-  cursor: pointer;
-  color: #fff;
-  font-size: 16px;
-}
-
-/* LOGO */
-.logo-box {
-    width: 50px;
-    height: 50px;
-    background: #FF5722;
-    color: #00b09b;
-    font-weight: bold;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo-text {
-    color: white;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-/* NAV */
-.main-header__nav {
-    display: flex;
-    gap: 32px;
-}
-
-.main-header__nav a {
-    text-decoration: none;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.main-header__nav a:hover {
-    color: #4581f0;
-    transform: scale(1.1);
-}
-.header-actions button {
-  background: none;
+  width: 60px;
+  background: #f53d2d;
   border: none;
   color: #fff;
-  font-size: 20px;
   cursor: pointer;
+}
+
+/* ===== SEARCH SUGGEST ===== */
+.search-suggest {
+  margin-top: 6px;
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.search-suggest span {
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.search-suggest span:hover {
+  text-decoration: underline;
+}
+
+/* ===== CART ===== */
+.cart {
+  font-size: 26px;
+  cursor: pointer;
+  margin-left: 16px;
 }

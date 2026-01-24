@@ -20,42 +20,72 @@ const Header = ({ products }) => {
     normalizeText(p.name).includes(normalizeText(search))
   );
   return (
-    <header className="main-header w-full">
-      <Container className="flex items-center justify-between h-16">
-        
-        {/* LOGO */}
-        <div className="flex items-center gap-2">
-          <div className="logo-box">S</div>
-          <span className="logo-text">Small Store</span>
+    <header className="shopee-header">
+
+  {/* ===== TOP BAR ===== */}
+  <div className="header-top">
+    <Container className="top-inner">
+      <div className="top-left">
+        <a>Kênh Người Bán</a>
+        <span>|</span>
+        <a>Trở thành Người bán</a>
+        <span>|</span>
+        <a>Tải ứng dụng</a>
+      </div>
+
+      <div className="top-right">
+        <a>Thông báo</a>
+        <a>Hỗ trợ</a>
+        <a>Đăng ký</a>
+        <a>Đăng nhập</a>
+      </div>
+    </Container>
+  </div>
+
+  {/* ===== MAIN HEADER ===== */}
+  <div className="header-main">
+    <Container className="main-inner">
+      <div className="header-middle">
+
+      {/* LOGO */}
+      <div className="logo">
+        <div className="logo-box">S</div>
+        <span>Small Store</span>
+      </div>
+
+      {/* SEARCH */}
+      <div className="search-wrapper">
+        <div className="search-bar">
+          <input
+            type="text"
+            placeholder="Shopee bao ship 0Đ - Đăng ký ngay!"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <button onClick={() => console.log("Search:", filteredProducts)}>🔍</button>
+        </div>
         </div>
 
-        {/* MENU */}
-        <nav className="main-header__nav hidden md:flex">
-          <a href="#">Trang chủ</a>
-          <a href="#">Sản phẩm</a>
-          <a href="#">Danh mục</a>
-          <a href="#">Liên hệ</a>
-          <a href="#">Tài khoản</a>
-        </nav>
-
-        {/* ACTION */}
-        <div className="flex gap-4 text-white">
-          <div className="search-bar">
-            <input
-              type="text"
-              placeholder="Tìm kiếm sản phẩm..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <button onClick={() => console.log("Search:", filteredProducts)}>🔍</button>
-          </div>
-          <div className="header-actions">
-            <button onClick={() => navigate("#")}>🛒</button>
-          </div>
+        {/* SEARCH SUGGEST */}
+        <div className="search-suggest">
+          <span>Áo khoác</span>
+          <span>iPhone</span>
+          <span>Giày sneaker</span>
+          <span>Laptop</span>
+          <span>Đồ gia dụng</span>
         </div>
+      </div>
 
-      </Container>
-    </header>
+      {/* CART */}
+      <div className="cart">
+        🛒
+      </div>
+
+    </Container>
+  </div>
+
+</header>
+
   )
 }
 
