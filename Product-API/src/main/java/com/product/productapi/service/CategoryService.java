@@ -1,0 +1,26 @@
+package com.product.productapi.service;
+
+import com.product.productapi.dto.request.CategoryRequest;
+import com.product.productapi.dto.response.CategoryResponse;
+import com.product.productapi.entity.Category;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+
+@Service
+public interface CategoryService {
+
+    CategoryResponse getCategoryById(Long categoryId);
+
+    Category getCategoryByName(String categoryName);
+
+    CategoryResponse createCategory(CategoryRequest categoryRequest);
+
+    CategoryResponse updateCategory(Long id,CategoryRequest categoryRequest);
+
+    CategoryResponse deleteCategory(Long id);
+
+    List<CategoryResponse> getAllCategories();
+}
+

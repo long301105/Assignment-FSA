@@ -1,0 +1,23 @@
+package com.product.productapi.dto.response;
+
+import com.product.productapi.entity.Category;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CategoryResponse {
+    private Long id;
+    private String name;
+
+    public static CategoryResponse fromEntity(Category category) {
+        return CategoryResponse.builder()
+                .id(category.getId())
+                .name(category.getCateName())
+                .build();
+    }
+}
