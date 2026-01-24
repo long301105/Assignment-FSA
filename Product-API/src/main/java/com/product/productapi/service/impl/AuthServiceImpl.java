@@ -10,6 +10,7 @@ import com.product.productapi.enums.UserRole;
 import com.product.productapi.exceptions.AppException;
 import com.product.productapi.repository.UserRepository;
 import com.product.productapi.service.AuthService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
