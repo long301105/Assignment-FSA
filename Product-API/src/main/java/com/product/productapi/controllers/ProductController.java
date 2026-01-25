@@ -1,4 +1,4 @@
-package com.product.productapi.controller;
+package com.product.productapi.controllers;
 
 import com.product.productapi.dto.request.ProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
@@ -8,7 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -27,9 +29,9 @@ public class ProductController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/category/{categoryId}")
-    public ResponseEntity<List<ProductResponse>> getProductsByCategory(@PathVariable Long categoryId) {
-        List<ProductResponse> products = productService.getProductsByCategory(categoryId);
+    @GetMapping("/search")
+    public ResponseEntity<List<ProductResponse>> searchProducts(@RequestParam String name) {
+        List<ProductResponse> products = productService.searchProducts(name);
         return ResponseEntity.ok(products);
     }
 
@@ -46,22 +48,26 @@ public class ProductController {
 
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping
+    @PostMapping(consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> createProduct(
-            @Valid @RequestBody ProductRequest request
-    ) {
-        return ResponseEntity.ok(productService.createProduct(request));
+            @Valid @ModelAttribute ProductRequest request,
+            @RequestPart(required = false) MultipartFile image
+    ) throws IOException {
+        return ResponseEntity.ok(productService.createProduct(request, image));
     }
+
 
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> updateProduct(
             @PathVariable Long id,
-            @Valid @RequestBody ProductRequest request
-    ) {
-        return ResponseEntity.ok(productService.updateProduct(id, request));
+            @Valid @ModelAttribute ProductRequest request,
+            @RequestPart(required = false) MultipartFile image
+    ) throws IOException {
+        return ResponseEntity.ok(productService.updateProduct(id, request, image));
     }
+
 
 
     @PreAuthorize("hasRole('ADMIN')")
