@@ -1,4 +1,4 @@
-package com.product.productapi.controller;
+package com.product.productapi.controllers;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
@@ -26,6 +26,7 @@ public class CategoryController {
         }
         return ResponseEntity.ok(response);
     }
+
     @GetMapping("/name/{categoryName}")
     public ResponseEntity<CategoryResponse> getCategoryByName(@PathVariable String categoryName) {
         CategoryResponse response = categoryService.getCategoryByName(categoryName);
@@ -40,13 +41,10 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-
-
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(
-            @Valid @RequestBody CategoryRequest request
-    ) {
+            @Valid @RequestBody CategoryRequest request) {
         return ResponseEntity.ok(categoryService.createCategory(request));
     }
 
@@ -54,8 +52,7 @@ public class CategoryController {
     @PutMapping("/{id}")
     public ResponseEntity<CategoryResponse> updateCategory(
             @PathVariable Long id,
-            @Valid @RequestBody CategoryRequest request
-    ) {
+            @Valid @RequestBody CategoryRequest request) {
         return ResponseEntity.ok(categoryService.updateCategory(id, request));
     }
 
