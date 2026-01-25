@@ -1,4 +1,4 @@
-package com.product.productapi.controller;
+package com.product.productapi.controllers;
 
 import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.service.ProductService;
