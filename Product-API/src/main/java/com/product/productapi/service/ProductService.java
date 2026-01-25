@@ -8,6 +8,6 @@ public interface ProductService {
 
     ProductResponse getProductDetail(Long id);
 
-    List<ProductResponse> getProductsByCategory(Long categoryId);
+    List<ProductResponse> searchProducts(String name);
 
 }

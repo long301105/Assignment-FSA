@@ -18,5 +18,7 @@ public class Category {
 
     @Column(name = "cate_name")
     String cateName;
-    
+
+    @Column(name = "Status")
+    Boolean status;
 }
