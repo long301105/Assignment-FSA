@@ -10,7 +10,6 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Builder
 public class CategoryRequest {
-    Long categoryId;
 
     @NotBlank(message = "Category name must not be empty")
     String categoryName;
