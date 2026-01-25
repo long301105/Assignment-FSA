@@ -22,8 +22,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductResponse> getProductsByCategory(Long categoryId) {
-        return productRepository.findByCategoryId(categoryId)
+    public List<ProductResponse> searchProducts(String name) {
+        return productRepository.findByProductNameContainingIgnoreCase(name)
                 .stream()
                 .map(ProductResponse::fromEntity)
                 .toList();

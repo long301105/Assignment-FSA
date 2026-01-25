@@ -1,4 +1,4 @@
-package com.product.productapi.controller;
+package com.product.productapi.controllers;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
@@ -26,6 +26,7 @@ public class CategoryController {
         }
         return ResponseEntity.ok(response);
     }
+
     @GetMapping("/name/{categoryName}")
     public ResponseEntity<CategoryResponse> getCategoryByName(@PathVariable String categoryName) {
         CategoryResponse response = categoryService.getCategoryByName(categoryName);
@@ -40,13 +41,10 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-
-
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(
-            @Valid @RequestBody CategoryRequest request
-    ) {
+            @Valid @RequestBody CategoryRequest request) {
         return ResponseEntity.ok(categoryService.createCategory(request));
     }
 
@@ -56,13 +54,51 @@ public class CategoryController {
             @PathVariable Long id,
             @Valid @RequestBody CategoryRequest request
     ) {
-        return ResponseEntity.ok(categoryService.updateCategory(id, request));
+        CategoryResponse response = categoryService.updateCategory(id, request);
+        if (response == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<CategoryResponse> deleteCategory(@PathVariable Long id) {
-        return ResponseEntity.ok(categoryService.deleteCategory(id));
+        CategoryResponse response = categoryService.deleteCategory(id);
+        if (response == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
     }
+
+
+    @GetMapping("/active")
+    public ResponseEntity<List<CategoryResponse>> getActiveCategories() {
+        return ResponseEntity.ok(categoryService.getActiveCategories());
+    }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{id}/restore")
+    public ResponseEntity<CategoryResponse> restoreCategory(@PathVariable Long id) {
+        CategoryResponse response = categoryService.restoreCategory(id);
+        if (response == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping("/exists")
+    public ResponseEntity<Boolean> categoryExists(@RequestParam String name) {
+        return ResponseEntity.ok(categoryService.existsByName(name));
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/inactive")
+    public ResponseEntity<List<CategoryResponse>> getInactiveCategories() {
+        return ResponseEntity.ok(categoryService.getInactiveCategories());
+    }
+
 
 }
