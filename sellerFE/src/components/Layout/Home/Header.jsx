@@ -26,7 +26,7 @@ const Header = ({ products }) => {
   <div className="header-top">
     <Container className="top-inner">
       <div className="top-left"> 
-        <a>Trở thành Người bán</a>
+        
       </div>
 
       {/* Navigation: Đăng ký và Đăng nhập */}
