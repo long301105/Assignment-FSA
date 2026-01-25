@@ -1,0 +1,44 @@
+/* nền ngoài */
+.suggest-wrap {
+  background: #f5f5f5;
+}
+
+/* khung canh giữa giống product list */
+.suggest-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* header */
+.suggest-header {
+  position: relative;
+  padding: 16px 0;
+  text-align: center;
+}
+
+/* title */
+.suggest-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* chữ cam */
+.suggest-title .highlight {
+  color: #ee4d2d; /* cam Shopee */
+}
+
+/* chữ đen */
+.suggest-title .normal {
+  color: #333;
+}
+
+/* line dưới */
+.suggest-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #ee4d2d;
+}

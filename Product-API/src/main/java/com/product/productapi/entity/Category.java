@@ -19,8 +19,8 @@ public class Category {
     @Column(name = "cate_name")
     String cateName;
 
-    boolean deleted;
-
+    @Column(name = "Status")
+    Boolean status;
 
 
 }
