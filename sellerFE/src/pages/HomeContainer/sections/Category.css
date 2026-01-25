@@ -1,68 +1,68 @@
 /* Category.css */
 .category-section {
-  max-width: 1200px; /* Giới hạn độ rộng chuẩn Shopee */
-  margin: 0 auto;    /* Ép toàn bộ khung nằm giữa màn hình */
+  max-width: 1200px;
+  margin: 0 auto;
   background-color: #fff;
   border: 1px solid #efefef;
+
+  /* QUAN TRỌNG */
+  overflow: hidden;        /* chặn item tràn khi zoom */
 }
 
+/* TITLE */
 .category-title {
-  font-size: 16px;   /* Shopee thường dùng font title nhỏ và uppercase */
+  font-size: 16px;
   font-weight: 500;
   color: #757575;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   text-transform: uppercase;
-  padding-left: 10px;
+  padding: 10px;
 }
 
+/* GRID */
 .category-grid {
   display: grid;
-  /* Khóa cứng 10 cột, mỗi cột chiếm 1 phần bằng nhau */
-  grid-template-columns: repeat(10, 1fr); 
-  /* Khóa cứng tối đa 2 hàng */
-  grid-template-rows: repeat(2, 150px);
+
+  /* Cho phép grid co lại khi zoom */
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
   gap: 1px;
-  background-color: #efefef; /* Tạo đường kẻ giữa các ô */
+  background-color: #efefef;
 }
 
-@media (min-width: 1024px) {
-  .category-grid {
-    /* Màn hình lớn: ép 10 item trên 1 hàng như Shopee */
-    grid-template-columns: repeat(10, 1fr); 
-  }
-}
-
+/* ITEM */
 .category-item {
   background-color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+
+  padding: 6px;
   text-align: center;
   transition: all 0.2s;
-  height: 100%;
-}
 
-/* Ô trống để giữ form nếu không đủ 20 vật phẩm */
-.category-item.empty {
-  cursor: default;
+  /* QUAN TRỌNG */
+  min-width: 0;    /* chống tràn ngang */
+  min-height: 0;   /* chống tràn dọc */
 }
 
 .category-item:hover {
-  /* Hiệu ứng hover nhẹ của Shopee */
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
   z-index: 1;
 }
 
+/* IMAGE */
 .category-image {
-  width: 80px;
-  height: 80px;
-  margin-bottom: 10px;
+  width: 100%;
+  max-width: 72px;   /* giảm nhẹ để zoom không vỡ */
+  aspect-ratio: 1 / 1;
+
+  margin-bottom: 8px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Bỏ border-radius 50% nếu bạn muốn ảnh vuông như mẫu danh mục của họ */
 }
 
 .category-image img {
@@ -71,14 +71,18 @@
   object-fit: contain;
 }
 
+/* NAME */
 .category-name {
   font-size: 13px;
   line-height: 16px;
-  color: rgba(0,0,0,.8);
-  height: 32px; /* Giới hạn 2 dòng chữ */
+  color: rgba(0, 0, 0, 0.8);
+
+  max-height: 32px;
   overflow: hidden;
+
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+
   padding: 0 4px;
 }

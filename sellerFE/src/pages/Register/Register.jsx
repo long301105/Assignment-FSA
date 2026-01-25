@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Register.css';
 
-const Register = ({ onSwitchToLogin }) => {
+const Register = () => {
   const [registerData, setRegisterData] = useState({ name: '', email: '', password: '', phone: '' });
 
   const handleRegisterSubmit = (e) => {
     e.preventDefault();
     console.log('Register data:', registerData);
     // TODO: Add register logic with API
+    alert('Đăng ký thành công! Vui lòng đăng nhập.');
+    setRegisterData({ name: '', email: '', password: '', phone: '' });
   };
 
   return (
@@ -52,16 +55,13 @@ const Register = ({ onSwitchToLogin }) => {
             <button type="submit" className="auth-submit-btn">SIGN UP</button>
           </form>
         </div>
-
+        
         <div className="auth-left">
-          <h1>Hello, Friend!</h1>
-          <p>Register with your personal details to use all of site features</p>
-          <button 
-            className="auth-switch-btn" 
-            onClick={onSwitchToLogin}
-          >
-            SIGN IN
-          </button>
+          <h1>Welcome Back!</h1>
+          <p>Enter your personal details to use all of site features</p>
+          <Link to="/login">
+            <button className="auth-switch-btn">SIGN IN</button>
+          </Link>
         </div>
       </div>
     </div>

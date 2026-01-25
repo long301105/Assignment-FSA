@@ -9,7 +9,7 @@
 /* Grid chính */
 .promo-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* Tỉ lệ khoảng 66% - 33% giống Shopee */
+  grid-template-columns: 2.05fr 1fr; /* Tỉ lệ khoảng 66% - 33% giống Shopee */
   gap: 10px; /* Khoảng cách nhỏ hơn cho giống mẫu */
 }
 .promo-right {
