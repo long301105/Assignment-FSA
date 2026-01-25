@@ -19,8 +19,4 @@ public class Category {
     @Column(name = "cate_name")
     String cateName;
 
-
-
-
-
 }
