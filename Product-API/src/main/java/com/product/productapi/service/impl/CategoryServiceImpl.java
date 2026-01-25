@@ -24,8 +24,12 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public Category getCategoryByName(String categoryName) {
-        return categoryRepository.findByCateName(categoryName);
+    public CategoryResponse getCategoryByName(String categoryName) {
+        Category category = categoryRepository.findByCateName(categoryName);
+        if (category == null) {
+            return null;
+        }
+        return CategoryResponse.fromEntity(category);
     }
 
     @Override

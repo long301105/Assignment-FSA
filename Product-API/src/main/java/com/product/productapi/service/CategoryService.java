@@ -13,7 +13,7 @@ public interface CategoryService {
 
     CategoryResponse getCategoryById(Long categoryId);
 
-    Category getCategoryByName(String categoryName);
+    CategoryResponse getCategoryByName(String categoryName);
 
     CategoryResponse createCategory(CategoryRequest categoryRequest);
 
