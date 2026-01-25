@@ -2,6 +2,7 @@ package com.product.productapi.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -10,6 +11,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
         private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
@@ -26,7 +28,7 @@ public class SecurityConfig {
                                                 .requestMatchers("/api/auth/**",
                                                                 "/swagger-ui/**",
                                                                 "/v3/api-docs/**",
-                                                                "/api/v1/product/**")
+                                                                "/api/v1/products/**")
                                                 .permitAll()
                                                 .requestMatchers("/api/users/**").hasRole("USER")
                                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
