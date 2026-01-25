@@ -25,12 +25,8 @@ const Header = ({ products }) => {
   {/* ===== TOP BAR ===== */}
   <div className="header-top">
     <Container className="top-inner">
-      <div className="top-left">
-        <a>Kênh Người Bán</a>
-        <span>|</span>
+      <div className="top-left"> 
         <a>Trở thành Người bán</a>
-        <span>|</span>
-        <a>Tải ứng dụng</a>
       </div>
 
       {/* navigate login ơ dây */}

@@ -1,88 +1,106 @@
+import { useState, useEffect } from "react"
+import "./ProductList.css"
+
+const ITEMS_PER_PAGE = 48
+
 const ProductList = () => {
+  const products = Array.from({ length: 200 })
+  const [page, setPage] = useState(1)
+
+  const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE)
+  const start = (page - 1) * ITEMS_PER_PAGE
+  const list = products.slice(start, start + ITEMS_PER_PAGE)
+
+  const getPages = (current, total) => {
+    const pages = []
+    const delta = 2
+
+    const startPage = Math.max(2, current - delta)
+    const endPage = Math.min(total - 1, current + delta)
+
+    pages.push(1)
+    if (startPage > 2) pages.push("...")
+
+    for (let i = startPage; i <= endPage; i++) pages.push(i)
+
+    if (endPage < total - 1) pages.push("...")
+    if (total > 1) pages.push(total)
+
+    return pages
+  }
+
+  useEffect(() => {
+    window.scrollTo({ top: 500, behavior: "smooth" })
+  }, [page])
+
   return (
-    <section className="bg-[#f5f5f5] pb-5">
-      <div className="max-w-[1200px] mx-auto px-2">
+    <section className="product-section">
+      <div className="product-container">
 
-        {/* Grid sản phẩm */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div
-              key={i}
-              className="bg-white shadow-sm hover:shadow-md hover:-translate-y-[1px]
-                         transition-all duration-100 cursor-pointer flex flex-col
-                         border border-transparent hover:border-orange-500
-                         relative group"
-            >
-              {/* Ảnh sản phẩm */}
-              <div className="relative pt-[50%] overflow-hidden">
-                <img
-                  src={`https://picsum.photos/400/400?random=${i}`}
-                  alt="Product"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+        {/* GRID */}
+        <div className="product-grid">
+          {list.map((_, i) => (
+            <div key={i} className="product-card">
 
-                {/* Nhãn yêu thích */}
-                <div className="absolute top-1 -left-1 bg-orange-600 text-white text-[10px] px-1 py-0.5 rounded-sm shadow-sm">
-                  Yêu thích+
+              <div className="product-image-wrap">
+                <div className="product-image">
+                  <img
+                    src={`https://picsum.photos/400/400?random=${start + i}`}
+                    alt=""
+                  />
                 </div>
-
-                {/* Nhãn giảm giá */}
-                <div className="absolute top-0 right-0 bg-[#ffe91f]/90 text-orange-600 text-[11px] font-bold p-1 flex flex-col items-center leading-none">
-                  <span>20%</span>
-                  <span className="text-white text-[9px] font-normal uppercase">
-                    Giảm
-                  </span>
-                </div>
+                <span className="product-badge">-20%</span>
               </div>
 
-              {/* Nội dung */}
-              <div className="p-2 flex flex-col flex-grow">
-                <h3 className="text-xs text-gray-800 leading-relaxed h-8 overflow-hidden line-clamp-2 mb-1">
-                  [Mã giảm giá 50k] Tên sản phẩm Shopee mẫu số {i + 1} cực chất lượng
+              <div className="product-info">
+                <h3 className="product-title">
+                  Dép bánh mì YZ cao cấp mẫu {start + i + 1}
                 </h3>
 
-                <div className="flex gap-1 mb-2 h-4">
-                  <span className="text-[9px] border border-orange-500 text-orange-500 px-1 rounded-sm">
-                    Rẻ vô địch
-                  </span>
-                </div>
-
-                <div className="mt-auto">
-                  <div className="flex justify-between items-center">
-                    <div className="text-orange-600 truncate">
-                      <span className="text-xs">₫</span>
-                      <span className="text-lg">99.000</span>
-                    </div>
-                  </div>
-
-                  <div className="text-[10px] text-gray-500 mt-1">
-                    Đã bán 1.5k
-                  </div>
-                </div>
+                <div className="product-price">71.200₫</div>
+                <div className="product-sold">Đã bán 371</div>
               </div>
 
-              {/* Hover action */}
-              <div className="absolute -bottom-9 left-0 right-0 bg-orange-500 text-white
-                              text-center py-2 text-sm z-20 opacity-0
-                              group-hover:opacity-100 transition-opacity
-                              hidden lg:block border border-orange-500">
-                Tìm sản phẩm tương tự
-              </div>
             </div>
           ))}
         </div>
 
-        {/* Xem thêm */}
-        <div className="text-center mt-10">
-          <button className="bg-white px-36 py-2.5 border border-gray-200
-                             text-gray-600 hover:bg-gray-50 transition
-                             shadow-sm text-sm">
-            Xem thêm
+        {/* PAGINATION */}
+        <div className="pagination">
+          <button
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+            className="page-btn"
+          >
+            ‹
+          </button>
+
+          {getPages(page, totalPages).map((p, i) =>
+            p === "..." ? (
+              <span key={i} className="page-dots">…</span>
+            ) : (
+              <button
+                key={p}
+                onClick={() => setPage(p)}
+                className={`page-btn ${p === page ? "active" : ""}`}
+              >
+                {p}
+              </button>
+            )
+          )}
+
+          <button
+            disabled={page === totalPages}
+            onClick={() => setPage(page + 1)}
+            className="page-btn"
+          >
+            ›
           </button>
         </div>
+
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default ProductList;
+export default ProductList

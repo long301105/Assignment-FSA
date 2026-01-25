@@ -1,7 +1,7 @@
 /* ===== HEADER ROOT ===== */
 .shopee-header {
   width: 100%;
-  background: linear-gradient(-180deg, #f53d2d, #f63);
+  background: linear-gradient(-180deg, #f53d2d, rgb(255, 197, 51));
   color: #fff;
   font-size: 13px;
 }
