@@ -2,7 +2,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Home from './pages/HomeContainer/Home';
 import AdminLayout from './pages/AdminContainer/AdminLayout';
 import AdminProducts from './pages/AdminContainer/AdminProduct';
-
+import Login from './pages/LoginContainer/Login';
+import Register from './pages/RegisterContainer/Register';
 
 function App() {
   return (
@@ -11,6 +12,9 @@ function App() {
         <Routes>
           {/* Redirect root to login */}
           <Route path="/" element={<Home/>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
             <Route path="/admin" element={<AdminLayout/>} >
              <Route path="/admin/product" element={<AdminProducts />} />
             </Route>

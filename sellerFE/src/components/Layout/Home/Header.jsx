@@ -1,11 +1,11 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Container from "../../Layout/Home/Container"
 import "./header.css"
 
 const Header = ({ products }) => {
   const [search, setSearch] = useState("");
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // Hook để navigate
 
   // Hàm chuẩn hóa chuỗi: bỏ dấu, chuyển thường
   const normalizeText = (text) => {
@@ -29,13 +29,14 @@ const Header = ({ products }) => {
         <a>Trở thành Người bán</a>
       </div>
 
-      {/* navigate login ơ dây */}
-
+      {/* Navigation: Đăng ký và Đăng nhập */}
       <div className="top-right">
         <a>Thông báo</a>
         <a>Hỗ trợ</a>
-        <a>Đăng ký</a>
-        <a>Đăng nhập</a>
+        {/* Click để navigate đến trang đăng ký */}
+        <a onClick={() => navigate('/register')} style={{cursor: 'pointer'}}>Đăng ký</a>
+        {/* Click để navigate đến trang đăng nhập */}
+        <a onClick={() => navigate('/login')} style={{cursor: 'pointer'}}>Đăng nhập</a>
       </div>
     </Container>
   </div>
