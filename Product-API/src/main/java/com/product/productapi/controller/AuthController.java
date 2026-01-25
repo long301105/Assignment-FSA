@@ -1,4 +1,4 @@
-package com.product.productapi.controllers;
+package com.product.productapi.controller;
 
 import com.product.productapi.dto.request.LoginRequest;
 import com.product.productapi.dto.request.RegisterRequest;

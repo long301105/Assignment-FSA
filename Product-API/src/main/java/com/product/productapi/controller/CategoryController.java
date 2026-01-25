@@ -35,12 +35,12 @@ public class CategoryController {
         return ResponseEntity.ok(response);
     }
 
+
+
     @GetMapping
     public ResponseEntity<List<CategoryResponse>> getAllCategories() {
         return ResponseEntity.ok(categoryService.getAllCategories());
     }
-
-
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
