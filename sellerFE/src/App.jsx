@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/HomeContainer/Home';
+import AdminLayout from './pages/AdminContainer/AdminLayout';
+import AdminProducts from './pages/AdminContainer/AdminProduct';
 
 
 function App() {
@@ -9,6 +11,10 @@ function App() {
         <Routes>
           {/* Redirect root to login */}
           <Route path="/" element={<Home/>} />
+            <Route path="/admin" element={<AdminLayout/>} >
+             <Route path="/admin/product" element={<AdminProducts />} />
+            </Route>
+            
           
           {/* Login page */}
           {/* <Route path="/login" element={<Login />} /> */}
