@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/HomeContainer/Home';
-import Login from './pages/Login/Login';
-import Register from './pages/Register/Register';
+import Login from './pages/LoginContainer/Login';
+import Register from './pages/RegisterContainer/Register';
 
 /* Code from main branch - commented for reference:
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
