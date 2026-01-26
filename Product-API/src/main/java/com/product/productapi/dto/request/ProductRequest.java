@@ -2,6 +2,7 @@ package com.product.productapi.dto.request;
 
 import jakarta.validation.constraints.*;
 import lombok.Data;
+import org.springframework.web.multipart.MultipartFile;
 
 @Data
 public class ProductRequest {
@@ -18,8 +19,8 @@ public class ProductRequest {
     @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
     private Double price;
 
-    @Size(max = 1000, message = "Image URL must not exceed 500 characters")
-    private String imageUrl;
+    @NotNull(message = "Image is required")
+    private MultipartFile image;
 
     @Size(max = 1000, message = "Description must not exceed 1000 characters")
     private String description;
