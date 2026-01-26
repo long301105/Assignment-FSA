@@ -1,25 +1,34 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import './Login.css';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "../../api/authService";
+import "./Login.css";
 
 const Login = () => {
-  const [loginData, setLoginData] = useState({ 
-    email: '', 
-    password: '',
-    role: 'customer' // Default role: customer hoặc admin
+  const [loginData, setLoginData] = useState({
+    username: "",
+    password: "",
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
+  
 
-  // Xử lý đăng nhập theo role
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login data:', loginData);
-    
-    // TODO: Call API login với role
+    setError("");
+    setLoading(true);
 
-    alert('Vui lòng chờ cập nhật.');
-    
- 
+    try {
+      await login(loginData.username, loginData.password);
+
+      //  TEST OK thì cho về home trước
+      navigate("/");
+    } catch (err) {
+      setError(err.message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -28,50 +37,36 @@ const Login = () => {
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
             <h1>Sign In</h1>
-            
-            {/* Role Selector: Admin hoặc Customer */}
-            <div className="role-selector">
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="customer"
-                  checked={loginData.role === 'customer'}
-                  onChange={(e) => setLoginData({...loginData, role: e.target.value})}
-                />
-                <span>Customer</span>
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="admin"
-                  checked={loginData.role === 'admin'}
-                  onChange={(e) => setLoginData({...loginData, role: e.target.value})}
-                />
-                <span>Admin</span>
-              </label>
-            </div>
-            
-            <input 
-              type="email" 
-              placeholder="Email"
-              value={loginData.email}
-              onChange={(e) => setLoginData({...loginData, email: e.target.value})}
+
+            {error && <p className="auth-error">{error}</p>}
+
+            <input
+              type="text"
+              placeholder="Username"
+              value={loginData.username}
+              onChange={(e) =>
+                setLoginData({ ...loginData, username: e.target.value })
+              }
               required
             />
-            
-            <input 
-              type="password" 
+
+            <input
+              type="password"
               placeholder="Password"
               value={loginData.password}
-              onChange={(e) => setLoginData({...loginData, password: e.target.value})}
+              onChange={(e) =>
+                setLoginData({ ...loginData, password: e.target.value })
+              }
               required
             />
-            
-            <a href="#" className="forgot-link">Forget Your Password?</a>
-            
-            <button type="submit" className="auth-submit-btn">SIGN IN</button>
+
+            <button
+              type="submit"
+              className="auth-submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "SIGN IN"}
+            </button>
           </form>
         </div>
 
@@ -79,9 +74,7 @@ const Login = () => {
           <h1>Hello, Friend!</h1>
           <p>Register with your personal details to use all of our site features</p>
           <Link to="/register">
-            <button className="auth-switch-btn">
-              SIGN UP
-            </button>
+            <button className="auth-switch-btn">SIGN UP</button>
           </Link>
         </div>
       </div>
