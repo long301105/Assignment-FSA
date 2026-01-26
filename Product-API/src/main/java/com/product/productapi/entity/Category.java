@@ -21,6 +21,4 @@ public class Category {
 
     @Column(name = "Status")
     Boolean status;
-
-
 }
