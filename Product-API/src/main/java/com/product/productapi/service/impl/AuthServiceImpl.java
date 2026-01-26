@@ -48,6 +48,8 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
+
+
     @Override
     public RegisterResponse register(RegisterRequest registerRequest) {
         if (userRepo.existsByUsername(registerRequest.getUsername())) {
