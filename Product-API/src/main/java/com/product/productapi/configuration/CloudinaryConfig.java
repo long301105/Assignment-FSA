@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Configuration
-public class CloundinaryConfig {
+public class CloudinaryConfig {
     @Value("${cloudinary.cloud_name}")
     private String cloudName;
 
