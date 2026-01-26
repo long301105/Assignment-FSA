@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import "./ProductList.css"
 
 const ITEMS_PER_PAGE = 48
@@ -6,6 +7,7 @@ const ITEMS_PER_PAGE = 48
 const ProductList = () => {
   const products = Array.from({ length: 200 })
   const [page, setPage] = useState(1)
+  const navigate = useNavigate()
 
   const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE)
   const start = (page - 1) * ITEMS_PER_PAGE
@@ -40,7 +42,11 @@ const ProductList = () => {
         {/* GRID */}
         <div className="product-grid">
           {list.map((_, i) => (
-            <div key={i} className="product-card">
+            <div 
+              key={i} 
+              className="product-card"
+              onClick={() => navigate(`/product/${start + i + 1}`)}
+            >
 
               <div className="product-image-wrap">
                 <div className="product-image">

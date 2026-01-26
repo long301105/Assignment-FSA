@@ -4,6 +4,7 @@ import AdminLayout from './pages/AdminContainer/AdminLayout';
 import AdminProducts from './pages/AdminContainer/AdminProduct';
 import Login from './pages/LoginContainer/Login';
 import Register from './pages/RegisterContainer/Register';
+import ProductDetail from './pages/ProductDetail/ProductDetail';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Routes>
           {/* Redirect root to login */}
           <Route path="/" element={<Home/>} />
+          <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           

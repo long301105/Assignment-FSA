@@ -1,25 +1,20 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import './Login.css';
 
 const Login = () => {
   const [loginData, setLoginData] = useState({ 
-    email: '', 
-    password: '',
-    role: 'customer' // Default role: customer hoặc admin
+    username: '', 
+    password: ''
   });
-  const navigate = useNavigate();
 
-  // Xử lý đăng nhập theo role
+  // Xử lý đăng nhập Admin
   const handleLoginSubmit = (e) => {
     e.preventDefault();
     console.log('Login data:', loginData);
     
-    // TODO: Call API login với role
-
-    alert('Vui lòng chờ cập nhật.');
-    
- 
+    // TODO: Kết nối API login sau
+    alert('Chức năng đăng nhập sẽ được kết nối API sau.');
   };
 
   return (
@@ -27,37 +22,15 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
-            <h1>Sign In</h1>
-            
-            {/* Role Selector: Admin hoặc Customer */}
-            <div className="role-selector">
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="customer"
-                  checked={loginData.role === 'customer'}
-                  onChange={(e) => setLoginData({...loginData, role: e.target.value})}
-                />
-                <span>Customer</span>
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="role"
-                  value="admin"
-                  checked={loginData.role === 'admin'}
-                  onChange={(e) => setLoginData({...loginData, role: e.target.value})}
-                />
-                <span>Admin</span>
-              </label>
-            </div>
+            <h1>Admin Sign In</h1>
             
             <input 
-              type="email" 
-              placeholder="Email"
-              value={loginData.email}
-              onChange={(e) => setLoginData({...loginData, email: e.target.value})}
+              type="text" 
+              placeholder="Username"
+              value={loginData.username}
+              onChange={(e) => setLoginData({...loginData, username: e.target.value})}
+              minLength="5"
+              maxLength="50"
               required
             />
             

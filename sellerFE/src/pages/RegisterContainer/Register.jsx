@@ -1,19 +1,21 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import './Register.css';
 
 const Register = () => {
-  const [registerData, setRegisterData] = useState({ name: '', email: '', password: '', phone: '' });
-  const navigate = useNavigate();
+  const [registerData, setRegisterData] = useState({ 
+    username: '', 
+    fullname: '', 
+    password: '', 
+    birthdate: '' 
+  });
 
   const handleRegisterSubmit = (e) => {
     e.preventDefault();
     console.log('Register data:', registerData);
     
-    // TODO: Call API đăng ký
-   
-    alert('Vui lòng chờ cập nhật.');
-    
+    // TODO: Kết nối API register sau
+    alert('Chức năng đăng ký sẽ được kết nối API sau.');
   };
 
   return (
@@ -21,41 +23,48 @@ const Register = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleRegisterSubmit} className="auth-form">
-            <h1>Create Account</h1>
+            <h1>Create Admin Account</h1>
             
             <input 
               type="text" 
-              placeholder="Name"
-              value={registerData.name}
-              onChange={(e) => setRegisterData({...registerData, name: e.target.value})}
+              placeholder="Username (5-50 ký tự)"
+              value={registerData.username}
+              onChange={(e) => setRegisterData({...registerData, username: e.target.value})}
+              minLength="5"
+              maxLength="50"
               required
             />
             
             <input 
-              type="email" 
-              placeholder="Email"
-              value={registerData.email}
-              onChange={(e) => setRegisterData({...registerData, email: e.target.value})}
+              type="text" 
+              placeholder="Họ và tên đầy đủ"
+              value={registerData.fullname}
+              onChange={(e) => setRegisterData({...registerData, fullname: e.target.value})}
+              minLength="2"
+              maxLength="100"
               required
             />
             
             <input 
-              type="tel" 
-              placeholder="Phone"
-              value={registerData.phone}
-              onChange={(e) => setRegisterData({...registerData, phone: e.target.value})}
+              type="date" 
+              placeholder="Ngày sinh"
+              value={registerData.birthdate}
+              onChange={(e) => setRegisterData({...registerData, birthdate: e.target.value})}
               required
             />
             
             <input 
               type="password" 
-              placeholder="Password"
+              placeholder="Password (8+ ký tự, có số và ký tự đặc biệt)"
               value={registerData.password}
               onChange={(e) => setRegisterData({...registerData, password: e.target.value})}
+              minLength="8"
               required
             />
             
-            <button type="submit" className="auth-submit-btn">SIGN UP</button>
+            <button type="submit" className="auth-submit-btn">
+              SIGN UP
+            </button>
           </form>
         </div>
         
