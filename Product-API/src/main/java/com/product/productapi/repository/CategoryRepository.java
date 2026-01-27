@@ -8,8 +8,8 @@ import java.util.List;
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 
     Category findByCateName(String cateName);
-    List<Category> findByStatusTrue();
-    List<Category> findByStatusFalse();
-    boolean existsByCateNameAndStatusTrue(String categoryName);
+    List<Category> findByIsDeletedTrue();
+    List<Category> findByIsDeletedFalse();
+    boolean existsByCateNameAndIsDeletedTrue(String categoryName);
 
 }

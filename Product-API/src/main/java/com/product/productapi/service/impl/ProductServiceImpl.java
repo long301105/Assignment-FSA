@@ -124,4 +124,21 @@ public class ProductServiceImpl implements ProductService {
         product.setDeleted(true);
         productRepository.save(product);
     }
+
+    @Override
+    public ProductResponse getProductByCategory(String categoryName) {
+        Category category = categoryRepository.findByCateName(categoryName);
+        if (category != null && category.getIsDeleted() == false) {
+            List<Product> products = productRepository.findProductByCategory_CateName(categoryName);
+            List<Product> activeProducts = products.stream()
+                    .filter(product -> product.getDeleted()!= true)
+                    .toList();
+            if (!products.isEmpty()) {
+                return ProductResponse.fromEntity(activeProducts.get(0));
+            }
+        }else{
+            throw new AppException(HttpStatus.NOT_FOUND, "Category not found");
+        }
+        return null;
+    }
 }

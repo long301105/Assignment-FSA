@@ -36,13 +36,13 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryResponse createCategory(CategoryRequest categoryRequest) {
         if(categoryRepository.findByCateName(categoryRequest.getCategoryName()) != null) {
             Category category = categoryRepository.findByCateName(categoryRequest.getCategoryName());
-            category.setStatus(true);
+            category.setIsDeleted(true);
             return CategoryResponse.fromEntity(categoryRepository.save(category));
         }
 
         Category category = Category.builder()
                 .cateName(categoryRequest.getCategoryName())
-                .status(true)
+                .isDeleted(true)
                 .build();
 
         Category savedCategory = categoryRepository.save(category);
@@ -64,7 +64,7 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryResponse deleteCategory(Long id) {
         return categoryRepository.findById(id)
                 .map(category -> {
-                    category.setStatus(false);
+                    category.setIsDeleted(false);
                     Category updatedCategory = categoryRepository.save(category);
                     return CategoryResponse.fromEntity(updatedCategory);
                 })
@@ -82,14 +82,14 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<CategoryResponse> getActiveCategories() {
-        return categoryRepository.findByStatusTrue().stream()
+        return categoryRepository.findByIsDeletedTrue().stream()
                 .map(CategoryResponse::fromEntity)
                 .toList();
     }
 
     @Override
     public List<CategoryResponse> getInactiveCategories() {
-        return categoryRepository.findByStatusFalse().stream()
+        return categoryRepository.findByIsDeletedFalse().stream()
                 .map(CategoryResponse::fromEntity)
                 .toList();
     }
@@ -98,7 +98,7 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryResponse restoreCategory(Long id) {
         return categoryRepository.findById(id)
                 .map(category -> {
-                    category.setStatus(true);
+                    category.setIsDeleted(true);
                     return CategoryResponse.fromEntity(categoryRepository.save(category));
                 })
                 .orElse(null);
@@ -106,7 +106,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public boolean existsByName(String name) {
-        return categoryRepository.existsByCateNameAndStatusTrue(name);
+        return categoryRepository.existsByCateNameAndIsDeletedTrue(name);
     }
 
 
