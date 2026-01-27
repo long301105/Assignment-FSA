@@ -52,6 +52,18 @@
   letter-spacing: -0.5px;
 }
 
+.error-message {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: #fee;
+  color: #c33;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid #fcc;
+}
+
 /* Social Icons */
 .social-login {
   display: flex;
@@ -180,12 +192,17 @@
   margin-top: 10px;
 }
 
-.auth-submit-btn:hover {
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(255, 107, 53, 0.4);
 }
 
-.auth-submit-btn:active {
+.auth-submit-btn:active:not(:disabled) {
   transform: translateY(0);
 }
 
