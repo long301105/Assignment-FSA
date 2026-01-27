@@ -33,7 +33,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
      User user = userRepo.findByUsername(loginRequest.getUsername())
-             .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Tên đăng nhập không tồn tại"));
+             .orElseThrow(() -> new AppException(HttpStatus.BAD_REQUEST, "Tên đăng nhập không tồn tại"));
 
   boolean ok = passwordEncoder.matches(loginRequest.getPassword(), user.getPassword());
   if(!ok){
@@ -61,13 +61,16 @@ public class AuthServiceImpl implements AuthService {
                 .username(registerRequest.getUsername())
                 .password(passwordEncoder.encode(registerRequest.getPassword()))
                 .fullname(registerRequest.getFullname())
+                .phone(registerRequest.getPhone())
                 .birthday(LocalDate.parse(registerRequest.getBirthdate()))
                 .role(UserRole.USER)
                 .build();
         User saveUser = userRepo.save(users);
         return new RegisterResponse(
                 saveUser.getUsername(),
-                saveUser.getFullname()
+                saveUser.getFullname(),
+                saveUser.getPhone()
+
         );
     }
 }
