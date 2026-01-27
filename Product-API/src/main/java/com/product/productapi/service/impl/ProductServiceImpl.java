@@ -63,21 +63,18 @@ public class ProductServiceImpl implements ProductService {
 //    }
 
     @Override
-    public ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException {
+    public ProductResponse createProduct(ProductRequest request) throws IOException {
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
 
-        String imageUrl = null;
-        if (image != null && !image.isEmpty()) {
-            imageUrl = cloudinaryService.uploadImage(image);
-        }
+
 
         Product product = Product.builder()
                 .productName(request.getProductName())
                 .price(request.getPrice())
                 .stockQuantity(request.getStockQuantity())
-                .imageUrl(imageUrl)
+                .imageUrl(cloudinaryService.uploadImage(request.getImage()))
                 .description(request.getDescription())
                 .category(category)
                 .deleted(false)
