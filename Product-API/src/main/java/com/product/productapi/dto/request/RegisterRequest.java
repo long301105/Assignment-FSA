@@ -34,4 +34,11 @@ public class RegisterRequest {
     @NotBlank(message = "Ngày sinh không được để trống (yyyy-MM-dd)")
     private String birthdate;
 
+    @NotBlank(message = "Số điện thoại không được để trống")
+    @Pattern(
+            regexp = "^0[35789]\\d{8}$",
+            message = "Số điện thoại không hợp lệ (VD: 0901234567)"
+    )
+    private String phone;
+
 }

@@ -16,7 +16,7 @@ public interface ProductService {
     List<ProductResponse> getAllProducts();
 
 
-    ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException;
+    ProductResponse createProduct(ProductRequest request) throws IOException;
     ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException;
 
 

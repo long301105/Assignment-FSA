@@ -4,6 +4,7 @@ import AdminLayout from './pages/AdminContainer/AdminLayout';
 import AdminProducts from './pages/AdminContainer/AdminProduct';
 import Login from './pages/LoginContainer/Login';
 import Register from './pages/RegisterContainer/Register';
+import AdminCategory from './pages/AdminContainer/AdminCategory';
 import ProductDetail from './pages/ProductDetail/ProductDetail';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           
             <Route path="/admin" element={<AdminLayout/>} >
              <Route path="/admin/product" element={<AdminProducts />} />
+             <Route path="/admin/category" element={<AdminCategory />} />
             </Route>
             
           

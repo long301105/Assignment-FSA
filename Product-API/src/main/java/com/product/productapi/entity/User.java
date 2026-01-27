@@ -34,4 +34,7 @@ public class User {
 
   @Column
   private LocalDate birthday;
+
+  @Column
+    private String phone;
 }

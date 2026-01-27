@@ -5,6 +5,15 @@ import "./header.css"
 
 const Header = ({ products }) => {
   const [search, setSearch] = useState("");
+  const user = JSON.parse(localStorage.getItem("user"));
+  const role = user?.role;
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user"); // nếu bạn có lưu user
+    navigate("/");
+  };
+
   const navigate = useNavigate(); // Hook để navigate
 
   // Hàm chuẩn hóa chuỗi: bỏ dấu, chuyển thường
@@ -33,10 +42,23 @@ const Header = ({ products }) => {
       <div className="top-right">
         <a>Thông báo</a>
         <a>Hỗ trợ</a>
-        {/* Click để navigate đến trang đăng ký */}
-        <a onClick={() => navigate('/register')} style={{cursor: 'pointer'}}>Đăng ký</a>
-        {/* Click để navigate đến trang đăng nhập */}
-        <a onClick={() => navigate('/login')} style={{cursor: 'pointer'}}>Đăng nhập</a>
+        {!role && (
+          <>
+            <a onClick={() => navigate("/register")} style={{ cursor: "pointer" }}>
+              Đăng ký
+            </a>
+
+            <a onClick={() => navigate("/login")} style={{ cursor: "pointer" }}>
+              Đăng nhập
+            </a>
+          </>
+          
+        )}
+        {role && (
+        <a onClick={handleLogout} style={{ cursor: "pointer" }}>
+          Đăng xuất
+        </a>
+        )}
       </div>
     </Container>
   </div>

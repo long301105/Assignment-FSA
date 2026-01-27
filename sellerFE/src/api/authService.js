@@ -40,50 +40,46 @@ export const getAuthStatus = () => {
 
 export const register = async (username, password, fullname, birthdate) => {
   try {
-    const response = await api.post(`${BASE_URL}/register`, {
+    const res = await api.post(`${BASE_URL}/register`, {
       username,
       password,
       fullname,
       birthdate,
-    });
+    })
 
-    return response.data;
+    return res.data
   } catch (error) {
-    const data = error?.response?.data;
+    const data = error?.response?.data
 
-    // Validation error (Spring Boot)
     if (data?.errors) {
-      const firstKey = Object.keys(data.errors)[0];
-      throw new Error(data.errors[firstKey][0]);
+      const firstKey = Object.keys(data.errors)[0]
+      throw new Error(data.errors[firstKey][0])
     }
 
     if (data?.message) {
-      throw new Error(data.message);
+      throw new Error(data.message)
     }
 
-    throw new Error(error.message || "Register failed");
+    throw new Error("Đăng ký thất bại")
   }
-};
+}
 export const login = async (username, password) => {
-  try {
-    const res = await api.post(`${BASE_URL}/login`, {
-      username,
-      password,
-    });
+  const res = await api.post("/auth/login", {
+    username,
+    password,
+  });
 
-    const token = res.data.token;
+  const { token, role, username: uname } = res.data;
 
-    // Lưu token
-    localStorage.setItem("token", token);
+  localStorage.setItem("token", token);
+  localStorage.setItem(
+    "user",
+    JSON.stringify({
+      username: uname,
+      role,
+    })
+  );
 
-    return token;
-  } catch (error) {
-    const data = error?.response?.data;
-
-    if (data?.message) {
-      throw new Error(data.message);
-    }
-
-    throw new Error("Login failed");
-  }
+  return { token, role, username: uname };
 };
+

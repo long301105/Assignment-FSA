@@ -1,164 +1,200 @@
-import { useEffect, useState } from "react";
-import { Button, Table, Modal, Input, Form, Select, Space, Tooltip, Empty } from "antd";
-import { EditOutlined, DeleteOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
-import "./AdminProduct.css";
+import { useEffect, useState } from "react"
+import {
+  Button,
+  Table,
+  Modal,
+  Input,
+  Form,
+  Select,
+  Space,
+  Tooltip,
+  Empty,
+  Upload,
+  message,
+} from "antd"
+import {
+  EditOutlined,
+  DeleteOutlined,
+  PlusOutlined,
+  SearchOutlined,
+} from "@ant-design/icons"
 
-// Dummy data sản phẩm
-const dummyProducts = [
-  {
-    id: 1,
-    name: "Quần Siêu Hút Chân Không",
-    category: "Quần",
-    price: 1200000,
-    stock: 50,
-    status: 1, // 0 = Ngưng bán, 1 = Bán, 2 = Hết hàng
-    imageUrl: "https://via.placeholder.com/120x80.png?text=EV+Charger"
-  },
-  {
-    id: 2,
-    name: "Pin Lithium 50kWh",
-    category: "Pin",
-    price: 5000000,
-    stock: 20,
-    status: 1,
-    imageUrl: "https://via.placeholder.com/120x80.png?text=Battery"
-  },
-  {
-    id: 3,
-    name: "Xe Đạp VinMec",
-    category: "Xe Đạp",
-    price: 700000000,
-    stock: 10,
-    status: 1,
-    imageUrl: "https://via.placeholder.com/120x80.png?text=EV+Car"
-  }
-];
+import {
+  getAllProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from "../../api/Product"
+import { getAllCategories } from "../../api/Category"
+import "./AdminProduct.css"
+
+/* ================= MAP DATA ================= */
+const mapProductFromApi = (p) => ({
+  id: p.id,
+  productName: p.productName,
+  categoryId: p.categoryId,
+  category: p.categoryName,
+  price: p.price,
+  stockQuantity: p.stockQuantity,
+  imageUrl: p.imageUrl,
+  description: p.description,
+})
 
 const AdminProducts = () => {
-  const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
-  const [searchText, setSearchText] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState(null);
-  const [form] = Form.useForm();
+  const [products, setProducts] = useState([])
+  const [filteredProducts, setFilteredProducts] = useState([])
+  const [searchText, setSearchText] = useState("")
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [editingProduct, setEditingProduct] = useState(null)
+  const [categories, setCategories] = useState([])
 
+  const [form] = Form.useForm()
+
+  /* ================= FETCH ================= */
   useEffect(() => {
-    setProducts(dummyProducts);
-    setFilteredProducts(dummyProducts);
-  }, []);
+    fetchProducts();
+    fetchCategories();
+  }, [])
 
+  const fetchProducts = async () => {
+    try {
+      const data = await getAllProducts()
+      const mapped = data.map(mapProductFromApi)
+      setProducts(mapped)
+      setFilteredProducts(mapped)
+    } catch (err) {
+      console.error(err)
+    }
+  }
+  const fetchCategories = async () => {
+  try {
+    const data = await getAllCategories()
+    setCategories(data)
+  } catch (err) {
+    console.error("Fetch categories error", err)
+    message.error("Không tải được danh mục")
+    }
+  }
+
+  /* ================= SEARCH ================= */
   useEffect(() => {
     const filtered = products.filter(
       (p) =>
-        (p.name ?? "").toLowerCase().includes(searchText.toLowerCase()) ||
-        (p.category ?? "").toLowerCase().includes(searchText.toLowerCase())
-    );
-    setFilteredProducts(filtered);
-  }, [searchText, products]);
+        (p.productName ?? "")
+          .toLowerCase()
+          .includes(searchText.toLowerCase()) ||
+        (p.category ?? "")
+          .toLowerCase()
+          .includes(searchText.toLowerCase())
+    )
+    setFilteredProducts(filtered)
+  }, [searchText, products])
 
-  const handleSave = (values) => {
+  /* ================= SAVE ================= */
+  const handleSave = async (values) => {
+  try {
+    const imageFile =
+      values.image && values.image.length > 0
+        ? values.image[0].originFileObj
+        : null
+
+    console.log("IMAGE FILE:", imageFile) 
+
+    const payload = {
+      productName: values.productName,
+      price: values.price,
+      stockQuantity: values.stockQuantity,
+      categoryId: values.categoryId,
+      description: values.description,
+      image: imageFile,
+    }
+
+    if (!imageFile && !editingProduct) {
+      message.error("Ảnh là bắt buộc")
+      return
+    }
+
     if (editingProduct) {
-      const updated = products.map((p) =>
-        p.id === editingProduct.id ? { ...p, ...values } : p
-      );
-      setProducts(updated);
-      setFilteredProducts(updated);
+      await updateProduct(editingProduct.id, payload)
+      message.success("Cập nhật sản phẩm thành công")
     } else {
-      const newId = Math.max(0, ...products.map((p) => p.id)) + 1;
-      const newProduct = { id: newId, ...values, status: 1 };
-      const updated = [...products, newProduct];
-      setProducts(updated);
-      setFilteredProducts(updated);
+      await createProduct(payload)
+      message.success("Thêm sản phẩm thành công")
     }
 
-    setIsModalOpen(false);
-    form.resetFields();
-    setEditingProduct(null);
-  };
+    await fetchProducts()
+    setIsModalOpen(false)
+    setEditingProduct(null)
+    form.resetFields()
+  } catch (err) {
+    console.error("Save product error", err)
+    message.error("Lưu sản phẩm thất bại")
+  }
+}
 
-  const handleDelete = (id) => {
-    if (window.confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) {
-      const updated = products.filter((p) => p.id !== id);
-      setProducts(updated);
-      setFilteredProducts(updated);
+
+  /* ================= DELETE ================= */
+  const handleDelete = async (id) => {
+    if (!window.confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) return
+    try {
+      await deleteProduct(id)
+      setProducts((prev) => prev.filter((p) => p.id !== id))
+      setFilteredProducts((prev) => prev.filter((p) => p.id !== id))
+      message.success("Xóa thành công")
+    } catch (err) {
+      console.error(err)
+      message.error("Xóa thất bại")
     }
-  };
+  }
 
-  const handleStatusChange = (id, newStatus) => {
-    const updated = products.map((p) => (p.id === id ? { ...p, status: newStatus } : p));
-    setProducts(updated);
-    setFilteredProducts(updated);
-  };
-
-  const getStatusLabel = (status) => {
-    switch (status) {
-      case 0:
-        return "Ngưng bán";
-      case 1:
-        return "Đang bán";
-      case 2:
-        return "Hết hàng";
-      default:
-        return "Không rõ";
-    }
-  };
-
+  /* ================= TABLE ================= */
   const columns = [
-    { title: "Tên sản phẩm", dataIndex: "name", key: "name" },
-    { title: "Danh mục", dataIndex: "category", key: "category" },
+    { title: "Tên sản phẩm", dataIndex: "productName" },
+    { title: "Danh mục", dataIndex: "category" },
     {
-      title: "Giá (VNĐ)",
+      title: "Giá",
       dataIndex: "price",
-      key: "price",
-      render: (p) => p?.toLocaleString() ?? "—"
+      render: (p) => p?.toLocaleString(),
     },
-    { title: "Số lượng tồn", dataIndex: "stock", key: "stock" },
-    {
-      title: "Tình trạng",
-      dataIndex: "status",
-      key: "status",
-      render: (status, record) => (
-        <Select
-          value={status}
-          onChange={(value) => handleStatusChange(record.id, value)}
-          size="small"
-          style={{ minWidth: 140 }}
-        >
-          <Select.Option value={0}>Ngưng bán</Select.Option>
-          <Select.Option value={1}>Đang bán</Select.Option>
-          <Select.Option value={2}>Hết hàng</Select.Option>
-        </Select>
-      )
-    },
+    { title: "Tồn kho", dataIndex: "stockQuantity" },
     {
       title: "Hình ảnh",
       dataIndex: "imageUrl",
-      key: "imageUrl",
-      render: (u) =>
-        u ? (
+      render: (url) =>
+        url ? (
           <img
-            src={u}
-            alt="product"
-            style={{ width: 100, height: 60, objectFit: "cover", borderRadius: 6 }}
+            src={url}
+            alt=""
+            style={{
+              width: 80,
+              height: 50,
+              objectFit: "cover",
+              borderRadius: 6,
+            }}
           />
         ) : (
           "—"
-        )
+        ),
     },
     {
       title: "Thao tác",
-      key: "actions",
       render: (_, record) => (
         <Space>
-          <Tooltip title="Chỉnh sửa">
+          <Tooltip title="Sửa">
             <Button
               type="primary"
               size="small"
               icon={<EditOutlined />}
               onClick={() => {
-                setEditingProduct(record);
-                setIsModalOpen(true);
-                form.setFieldsValue({ ...record });
+                setEditingProduct(record)
+                setIsModalOpen(true)
+                form.setFieldsValue({
+                  productName: record.productName,
+                  price: record.price,
+                  stockQuantity: record.stockQuantity,
+                  categoryId: record.categoryId,
+                  description: record.description,
+                })
               }}
             />
           </Tooltip>
@@ -171,88 +207,147 @@ const AdminProducts = () => {
             />
           </Tooltip>
         </Space>
-      )
-    }
-  ];
+      ),
+    },
+  ]
 
   return (
     <div className="admin-products">
       <div className="header">
-        <h1>Quản lý sản phẩm (Demo)</h1>
-        <p>Thêm, sửa, xóa và xem trạng thái sản phẩm</p>
+        <h1>Quản lý sản phẩm</h1>
       </div>
 
-      <div className="actions-card">
-        <Space style={{ marginBottom: 16 }}>
-          <Input
-            placeholder="Tìm kiếm theo tên hoặc danh mục..."
-            prefix={<SearchOutlined />}
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-            allowClear
-          />
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => {
-              setIsModalOpen(true);
-              setEditingProduct(null);
-              form.resetFields();
-              form.setFieldsValue({ status: 1 });
-            }}
-          >
-            Thêm sản phẩm
-          </Button>
-        </Space>
-      </div>
+      <Space style={{ marginBottom: 16 }}>
+        <Input
+          placeholder="Tìm kiếm..."
+          prefix={<SearchOutlined />}
+          allowClear
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={() => {
+            setIsModalOpen(true)
+            setEditingProduct(null)
+            form.resetFields()
+          }}
+        >
+          Thêm sản phẩm
+        </Button>
+      </Space>
 
-      <div className="table-card">
-        {filteredProducts.length === 0 ? (
-          <Empty description="Không có sản phẩm nào" />
-        ) : (
-          <Table
-            dataSource={filteredProducts}
-            columns={columns}
-            rowKey="id"
-            pagination={false}
-            scroll={{ x: 1000 }}
-          />
-        )}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <Empty />
+      ) : (
+        <Table
+          dataSource={filteredProducts}
+          columns={columns}
+          rowKey="id"
+          pagination={false}
+        />
+      )}
 
+      {/* ================= MODAL ================= */}
       <Modal
-        title={editingProduct ? "Chỉnh sửa sản phẩm" : "Thêm sản phẩm"}
         open={isModalOpen}
-        onCancel={() => {
-          setIsModalOpen(false);
-          form.resetFields();
-          setEditingProduct(null);
-        }}
+        title={editingProduct ? "Cập nhật sản phẩm" : "Thêm sản phẩm"}
         footer={null}
-        width={600}
+        onCancel={() => {
+          setIsModalOpen(false)
+          setEditingProduct(null)
+          form.resetFields()
+        }}
       >
         <Form form={form} layout="vertical" onFinish={handleSave}>
-          <Form.Item name="name" label="Tên sản phẩm" rules={[{ required: true }]}>
+          <Form.Item
+            name="productName"
+            label="Tên sản phẩm"
+            rules={[{ required: true }]}
+          >
             <Input />
           </Form.Item>
-          <Form.Item name="category" label="Danh mục" rules={[{ required: true }]}>
-            <Input />
+
+          <Form.Item
+            name="categoryId"
+            label="Danh mục"
+            rules={[{ required: true, message: "Vui lòng chọn danh mục" }]}
+          >
+            <Select
+              placeholder="Chọn danh mục"
+              loading={categories.length === 0}
+              showSearch
+              optionFilterProp="label"
+              dropdownStyle={{
+                maxHeight: 220, 
+                overflow: "auto",
+              }}
+              options={categories.map((c) => ({
+                value: c.id,
+                label: c.name,
+              }))}
+            />
           </Form.Item>
-          <Form.Item name="price" label="Giá (VNĐ)" rules={[{ required: true }]}>
+
+
+          <Form.Item
+            name="price"
+            label="Giá"
+            rules={[{ required: true }]}
+          >
             <Input type="number" />
           </Form.Item>
-          <Form.Item name="stock" label="Số lượng tồn" rules={[{ required: true }]}>
+
+          <Form.Item
+            name="stockQuantity"
+            label="Tồn kho"
+            rules={[{ required: true }]}
+          >
             <Input type="number" />
           </Form.Item>
-          <Form.Item name="imageUrl" label="Hình ảnh (URL)">
-            <Input placeholder="https://..." />
+
+          <Form.Item name="description" label="Mô tả">
+            <Input.TextArea rows={3} />
           </Form.Item>
+          {/* auto select ảnh đã chọn */}
+            {editingProduct?.imageUrl && (
+              <div style={{ marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: "#888" }}>
+                  Ảnh hiện tại:
+                </div>
+                <img
+                  src={editingProduct.imageUrl}
+                  alt=""
+                  style={{
+                    width: 120,
+                    height: 80,
+                    objectFit: "cover",
+                    borderRadius: 6,
+                    border: "1px solid #eee",
+                  }}
+                />
+              </div>
+            )}
+
+          <Form.Item
+            name="image"
+            label="Hình ảnh"
+            valuePropName="fileList"
+            getValueFromEvent={(e) => e?.fileList}
+            rules={editingProduct
+              ? [] 
+              : [{ required: true, message: "Vui lòng chọn ảnh" }]
+            }
+          >
+            <Upload beforeUpload={() => false} maxCount={1} listType="picture">
+              <Button>Chọn ảnh</Button>
+            </Upload>
+          </Form.Item>
+
           <div style={{ textAlign: "right" }}>
             <Button
-              onClick={() => {
-                setIsModalOpen(false);
-                form.resetFields();
-              }}
+              onClick={() => setIsModalOpen(false)}
               style={{ marginRight: 8 }}
             >
               Hủy
@@ -264,7 +359,7 @@ const AdminProducts = () => {
         </Form>
       </Modal>
     </div>
-  );
-};
+  )
+}
 
-export default AdminProducts;
+export default AdminProducts
