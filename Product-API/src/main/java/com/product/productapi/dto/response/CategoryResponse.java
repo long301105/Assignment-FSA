@@ -13,11 +13,13 @@ import lombok.NoArgsConstructor;
 public class CategoryResponse {
     private Long id;
     private String name;
+    private Boolean isDeleted;
 
     public static CategoryResponse fromEntity(Category category) {
         return CategoryResponse.builder()
                 .id(category.getId())
                 .name(category.getCateName())
+                .isDeleted(category.getIsDeleted())
                 .build();
     }
 }

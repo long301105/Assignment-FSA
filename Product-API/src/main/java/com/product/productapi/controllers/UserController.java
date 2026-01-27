@@ -34,7 +34,8 @@ public class UserController {
         return new UserResponse(
                 user.getUsername(),
                 user.getFullname(),
-                user.getBirthday().toString()
+                user.getBirthday().toString(),
+                user.getPhone()
         );
     }
 }

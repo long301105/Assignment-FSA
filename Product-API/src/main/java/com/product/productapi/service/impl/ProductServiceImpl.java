@@ -26,12 +26,11 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final CloudinaryService cloudinaryService;
 
-
     @Override
     public ProductResponse getProductDetail(Long id) {
-        return productRepository.findById(id)
-                .map(ProductResponse::fromEntity)
-                .orElse(null);
+        Product product = productRepository.findByIdAndDeletedFalse(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm"));
+        return ProductResponse.fromEntity(product);
     }
 
     @Override
@@ -42,8 +41,6 @@ public class ProductServiceImpl implements ProductService {
                 .toList();
     }
 
-
-
     @Override
     public List<ProductResponse> getAllProducts() {
         return productRepository.findByDeletedFalse()
@@ -52,29 +49,22 @@ public class ProductServiceImpl implements ProductService {
                 .toList();
     }
 
-//    @Override
-//    public ProductResponse getProductById(Long id) {
-//        Product product = productRepository.findByIdAndDeletedFalse(id)
-//                .orElseThrow(() ->
-//                        new AppException(HttpStatus.NOT_FOUND, "Product not found")
-//                );
-//
-//        return ProductResponse.fromEntity(product);
-//    }
-
     @Override
-    public ProductResponse createProduct(ProductRequest request) throws IOException {
+    public ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException {
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
 
-
+        String imageUrl = null;
+        if (image != null && !image.isEmpty()) {
+            imageUrl = cloudinaryService.uploadImage(image);
+        }
 
         Product product = Product.builder()
                 .productName(request.getProductName())
                 .price(request.getPrice())
                 .stockQuantity(request.getStockQuantity())
-                .imageUrl(cloudinaryService.uploadImage(request.getImage()))
+                .imageUrl(imageUrl)
                 .description(request.getDescription())
                 .category(category)
                 .deleted(false)
@@ -109,16 +99,35 @@ public class ProductServiceImpl implements ProductService {
         return ProductResponse.fromEntity(productRepository.save(existing));
     }
 
-
     @PreAuthorize("hasRole('ADMIN')")
     @Override
     public void deleteProduct(Long id) {
         Product product = productRepository.findByIdAndDeletedFalse(id)
-                .orElseThrow(() ->
-                        new AppException(HttpStatus.NOT_FOUND, "Product not found")
-                );
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
 
         product.setDeleted(true);
         productRepository.save(product);
+    }
+
+
+
+
+    @Override
+    public List<ProductResponse> SearchProductByCategory(String categoryName) {
+        Category category = categoryRepository.findByCateName(categoryName);
+        if (category != null && category.getIsDeleted() == false) {
+            List<Product> products = productRepository.findProductByCategory_CateName(categoryName);
+            List<Product> activeProducts = products.stream()
+                    .filter(product -> product.getDeleted()!= true)
+                    .toList();
+            if (!products.isEmpty()) {
+                return activeProducts.stream()
+                        .map(ProductResponse::fromEntity)
+                        .toList();
+            }
+        }else{
+            throw new AppException(HttpStatus.NOT_FOUND, "Category not found");
+        }
+        return null;
     }
 }

@@ -22,11 +22,7 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponse> getProductDetail(@PathVariable Long id) {
-        ProductResponse response = productService.getProductDetail(id);
-        if (response == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(productService.getProductDetail(id));
     }
 
     @GetMapping("/search")
@@ -50,10 +46,10 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping(consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> createProduct(
-            @Valid @ModelAttribute ProductRequest request
+            @Valid @ModelAttribute ProductRequest request,
+            @RequestPart(required = false) MultipartFile image
     ) throws IOException {
-        return ResponseEntity.ok(productService.createProduct(request));
-
+        return ResponseEntity.ok(productService.createProduct(request, image));
     }
 
 
@@ -75,6 +71,17 @@ public class ProductController {
     public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
         return ResponseEntity.ok("Delete product successfully");
+    }
+
+
+
+    @GetMapping("/searchProductByCate/category/{categoryName}")
+    public ResponseEntity<List<ProductResponse>> SearchProductByCategory(@PathVariable String categoryName) {
+        List<ProductResponse> response = productService.SearchProductByCategory(categoryName);
+        if (response == null || response.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
     }
 
 }
