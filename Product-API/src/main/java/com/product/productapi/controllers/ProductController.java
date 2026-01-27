@@ -22,11 +22,7 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponse> getProductDetail(@PathVariable Long id) {
-        ProductResponse response = productService.getProductDetail(id);
-        if (response == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(productService.getProductDetail(id));
     }
 
     @GetMapping("/search")
