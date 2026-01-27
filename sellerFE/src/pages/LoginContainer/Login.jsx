@@ -1,20 +1,36 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import './Login.css';
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "../../api/authService";
+import "./Login.css";
 
 const Login = () => {
-  const [loginData, setLoginData] = useState({ 
-    username: '', 
-    password: ''
+  const [loginData, setLoginData] = useState({
+    username: "",
+    password: "",
   });
 
-  // Xử lý đăng nhập Admin
-  const handleLoginSubmit = (e) => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  
+
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login data:', loginData);
-    
-    // TODO: Kết nối API login sau
-    alert('Chức năng đăng nhập sẽ được kết nối API sau.');
+    setError("");
+    setLoading(true);
+
+    try {
+      await login(loginData.username, loginData.password);
+
+      //  TEST OK thì cho về home trước
+      navigate("/");
+    } catch (err) {
+      setError(err.message || "Login failed");
+    } finally {
+      setLoading(false);
+    }
+
   };
 
   return (
@@ -22,29 +38,40 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
-            <h1>Admin Sign In</h1>
-            
-            <input 
-              type="text" 
+
+=======
+            <h1>Sign In</h1>
+
+            {error && <p className="auth-error">{error}</p>}
+
+            <input
+              type="text"
               placeholder="Username"
               value={loginData.username}
-              onChange={(e) => setLoginData({...loginData, username: e.target.value})}
-              minLength="5"
-              maxLength="50"
+              onChange={(e) =>
+                setLoginData({ ...loginData, username: e.target.value })
+              }
+
               required
             />
-            
-            <input 
-              type="password" 
+
+            <input
+              type="password"
               placeholder="Password"
               value={loginData.password}
-              onChange={(e) => setLoginData({...loginData, password: e.target.value})}
+              onChange={(e) =>
+                setLoginData({ ...loginData, password: e.target.value })
+              }
               required
             />
-            
-            <a href="#" className="forgot-link">Forget Your Password?</a>
-            
-            <button type="submit" className="auth-submit-btn">SIGN IN</button>
+
+            <button
+              type="submit"
+              className="auth-submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Signing in..." : "SIGN IN"}
+            </button>
           </form>
         </div>
 
@@ -52,9 +79,7 @@ const Login = () => {
           <h1>Hello, Friend!</h1>
           <p>Register with your personal details to use all of our site features</p>
           <Link to="/register">
-            <button className="auth-switch-btn">
-              SIGN UP
-            </button>
+            <button className="auth-switch-btn">SIGN UP</button>
           </Link>
         </div>
       </div>
