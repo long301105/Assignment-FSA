@@ -51,7 +51,6 @@ public class ProductController {
     @PostMapping(consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> createProduct(
             @Valid @ModelAttribute ProductRequest request
-
     ) throws IOException {
         return ResponseEntity.ok(productService.createProduct(request));
     }
