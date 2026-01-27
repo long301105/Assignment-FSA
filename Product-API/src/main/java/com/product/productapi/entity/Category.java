@@ -20,5 +20,5 @@ public class Category {
     String cateName;
 
     @Column(name = "Status")
-    Boolean status;
+    Boolean isDeleted;
 }

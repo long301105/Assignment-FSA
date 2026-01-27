@@ -22,9 +22,13 @@ public interface CategoryService {
     CategoryResponse deleteCategory(Long id);
 
     List<CategoryResponse> getAllCategories();
+
     List<CategoryResponse> getActiveCategories();
+
     List<CategoryResponse> getInactiveCategories();
+
     CategoryResponse restoreCategory(Long id);
+
     boolean existsByName(String name);
 
 }

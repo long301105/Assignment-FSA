@@ -63,4 +63,13 @@ public class ProductController {
         return ResponseEntity.ok("Delete product successfully");
     }
 
+    @GetMapping("/getProductByCate/category/{categoryName}")
+    public ResponseEntity<ProductResponse> getProductByCategory(@PathVariable String categoryName) {
+        ProductResponse response = productService.getProductByCategory(categoryName);
+        if (response == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(response);
+    }
+
 }
