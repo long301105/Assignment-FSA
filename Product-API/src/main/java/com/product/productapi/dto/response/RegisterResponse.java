@@ -10,4 +10,5 @@ import lombok.NoArgsConstructor;
 public class RegisterResponse {
     private String username;
     private String fullname;
+    private String phone;
 }
