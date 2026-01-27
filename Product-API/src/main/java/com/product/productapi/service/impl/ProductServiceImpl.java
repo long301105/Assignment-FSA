@@ -50,18 +50,21 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductResponse createProduct(ProductRequest request) throws IOException {
+    public ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException {
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
 
-
+        String imageUrl = null;
+        if (image != null && !image.isEmpty()) {
+            imageUrl = cloudinaryService.uploadImage(image);
+        }
 
         Product product = Product.builder()
                 .productName(request.getProductName())
                 .price(request.getPrice())
                 .stockQuantity(request.getStockQuantity())
-                .imageUrl(cloudinaryService.uploadImage(request.getImage()))
+                .imageUrl(imageUrl)
                 .description(request.getDescription())
                 .category(category)
                 .deleted(false)
@@ -69,6 +72,7 @@ public class ProductServiceImpl implements ProductService {
 
         return ProductResponse.fromEntity(productRepository.save(product));
     }
+
 
     @Override
     public ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException {
@@ -105,8 +109,11 @@ public class ProductServiceImpl implements ProductService {
         productRepository.save(product);
     }
 
+
+
+
     @Override
-    public ProductResponse getProductByCategory(String categoryName) {
+    public List<ProductResponse> SearchProductByCategory(String categoryName) {
         Category category = categoryRepository.findByCateName(categoryName);
         if (category != null && category.getIsDeleted() == false) {
             List<Product> products = productRepository.findProductByCategory_CateName(categoryName);
@@ -114,7 +121,9 @@ public class ProductServiceImpl implements ProductService {
                     .filter(product -> product.getDeleted()!= true)
                     .toList();
             if (!products.isEmpty()) {
-                return ProductResponse.fromEntity(activeProducts.get(0));
+                return activeProducts.stream()
+                        .map(ProductResponse::fromEntity)
+                        .toList();
             }
         }else{
             throw new AppException(HttpStatus.NOT_FOUND, "Category not found");
