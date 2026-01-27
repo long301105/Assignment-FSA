@@ -3,9 +3,6 @@ import { NavLink } from "react-router-dom";
 import { Zap, Users, Car, LogOut, BarChart3, Settings, FileText, MessageSquare, MapPin, Ticket } from "lucide-react";
 import "./AdminSideBar.css";
 
-// Demo data cứng
-
-
 const AdminSidebar = () => {
   const [openFolders, setOpenFolders] = useState({});
 
@@ -23,7 +20,7 @@ const AdminSidebar = () => {
       icon: <Zap size={20} />,
       items: [
         { name: "Sản Phẩm", path: "/admin/product", icon: <MapPin size={18} /> },
-        { name: "-----", path: "#", icon: <Zap size={18} /> },
+        { name: "Danh Mục", path: "/admin/category", icon: <Zap size={18} /> },
       ]
     },
     {

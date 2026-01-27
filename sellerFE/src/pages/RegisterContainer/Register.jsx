@@ -1,20 +1,40 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import './Register.css';
+import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import { register } from "../../api/authService"
+import "./Register.css"
 
 const Register = () => {
-  const [registerData, setRegisterData] = useState({ name: '', email: '', password: '', phone: '' });
-  const navigate = useNavigate();
+  const [registerData, setRegisterData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    phone: "",
+  })
 
-  const handleRegisterSubmit = (e) => {
-    e.preventDefault();
-    console.log('Register data:', registerData);
-    
-    // TODO: Call API đăng ký
-   
-    alert('Vui lòng chờ cập nhật.');
-    
-  };
+  const [loading, setLoading] = useState(false)
+  const navigate = useNavigate()
+
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault()
+
+    try {
+      setLoading(true)
+
+      await register(
+        registerData.email,     // username
+        registerData.password,  // password
+        registerData.name,      // fullname
+        "2000-01-01"             // birthdate tạm
+      )
+
+      alert("Đăng ký thành công! Vui lòng đăng nhập.")
+      navigate("/login")
+    } catch (err) {
+      alert(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="auth-container">
@@ -22,43 +42,52 @@ const Register = () => {
         <div className="auth-right">
           <form onSubmit={handleRegisterSubmit} className="auth-form">
             <h1>Create Account</h1>
-            
-            <input 
-              type="text" 
+
+            <input
+              type="text"
               placeholder="Name"
               value={registerData.name}
-              onChange={(e) => setRegisterData({...registerData, name: e.target.value})}
+              onChange={(e) =>
+                setRegisterData({ ...registerData, name: e.target.value })
+              }
               required
             />
-            
-            <input 
-              type="email" 
+
+            <input
+              type="email"
               placeholder="Email"
               value={registerData.email}
-              onChange={(e) => setRegisterData({...registerData, email: e.target.value})}
+              onChange={(e) =>
+                setRegisterData({ ...registerData, email: e.target.value })
+              }
               required
             />
-            
-            <input 
-              type="tel" 
+
+            <input
+              type="tel"
               placeholder="Phone"
               value={registerData.phone}
-              onChange={(e) => setRegisterData({...registerData, phone: e.target.value})}
-              required
+              onChange={(e) =>
+                setRegisterData({ ...registerData, phone: e.target.value })
+              }
             />
-            
-            <input 
-              type="password" 
+
+            <input
+              type="password"
               placeholder="Password"
               value={registerData.password}
-              onChange={(e) => setRegisterData({...registerData, password: e.target.value})}
+              onChange={(e) =>
+                setRegisterData({ ...registerData, password: e.target.value })
+              }
               required
             />
-            
-            <button type="submit" className="auth-submit-btn">SIGN UP</button>
+
+            <button type="submit" className="auth-submit-btn" disabled={loading}>
+              {loading ? "SIGNING UP..." : "SIGN UP"}
+            </button>
           </form>
         </div>
-        
+
         <div className="auth-left">
           <h1>Welcome Back!</h1>
           <p>To keep connected with us please login with your personal info</p>
@@ -68,7 +97,7 @@ const Register = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Register;
+export default Register

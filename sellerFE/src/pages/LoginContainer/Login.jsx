@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../api/authService";
+import { jwtDecode } from "jwt-decode";
 import "./Login.css";
 
 const Login = () => {
@@ -15,21 +16,29 @@ const Login = () => {
   
 
   const handleLoginSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
     try {
-      await login(loginData.username, loginData.password);
+      const { token, role, username } = await login(
+        loginData.username,
+        loginData.password
+      );
 
-      //  TEST OK thì cho về home trước
-      navigate("/");
+      // Redirect theo role
+      if (role === "ADMIN") {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       setError(err.message || "Login failed");
     } finally {
       setLoading(false);
     }
   };
+
 
   return (
     <div className="auth-container">
