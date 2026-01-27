@@ -53,6 +53,7 @@ public class ProductController {
             @Valid @ModelAttribute ProductRequest request
     ) throws IOException {
         return ResponseEntity.ok(productService.createProduct(request));
+        return ResponseEntity.ok(productService.createProduct(request));
     }
 
 

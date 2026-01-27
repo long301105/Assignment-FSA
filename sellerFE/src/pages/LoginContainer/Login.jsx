@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../api/authService";
@@ -37,6 +38,7 @@ const Login = () => {
     } finally {
       setLoading(false);
     }
+
   };
 
 
@@ -45,6 +47,8 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
+
+=======
             <h1>Sign In</h1>
 
             {error && <p className="auth-error">{error}</p>}
@@ -56,6 +60,7 @@ const Login = () => {
               onChange={(e) =>
                 setLoginData({ ...loginData, username: e.target.value })
               }
+
               required
             />
 
