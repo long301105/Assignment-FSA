@@ -50,10 +50,9 @@ public class ProductController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping(consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> createProduct(
-            @Valid @ModelAttribute ProductRequest request,
-            @RequestPart(required = false) MultipartFile image
+            @Valid @ModelAttribute ProductRequest request
     ) throws IOException {
-        return ResponseEntity.ok(productService.createProduct(request, image));
+        return ResponseEntity.ok(productService.createProduct(request));
     }
 
 
