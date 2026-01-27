@@ -38,13 +38,14 @@ export const getAuthStatus = () => {
 };
 
 
-export const register = async (username, password, fullname, birthdate) => {
+export const register = async (username, password, fullname, birthdate,phone) => {
   try {
     const res = await api.post(`${BASE_URL}/register`, {
       username,
       password,
       fullname,
       birthdate,
+      phone,
     })
 
     return res.data

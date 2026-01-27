@@ -24,24 +24,7 @@ function App() {
             </Route>
             
           
-          {/* Login page */}
-          {/* <Route path="/login" element={<Login />} /> */}
-          
-          {/* Register page */}
-          {/* <Route path="/register" element={<Register />} /> */}
-          
-          {/* Protected Home page */}
-          {/* <Route 
-            path="/home" 
-            element={
-              <ProtectedRoute>
-                <Home />
-              </ProtectedRoute>
-            } 
-          /> */}
-          
-          {/* Catch all - redirect to login */}
-          {/* <Route path="*" element={<Navigate to="/login" replace />} /> */}
+
         </Routes>
       </Router>
     // </AuthProvider>

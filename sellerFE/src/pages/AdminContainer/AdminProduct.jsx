@@ -51,11 +51,7 @@ const AdminProducts = () => {
   const [form] = Form.useForm()
 
   /* ================= FETCH ================= */
-  useEffect(() => {
-    fetchProducts();
-    fetchCategories();
-  }, [])
-
+  
   const fetchProducts = async () => {
     try {
       const data = await getAllProducts()
@@ -66,29 +62,52 @@ const AdminProducts = () => {
       console.error(err)
     }
   }
+
   const fetchCategories = async () => {
-  try {
-    const data = await getAllCategories()
-    setCategories(data)
-  } catch (err) {
-    console.error("Fetch categories error", err)
-    message.error("Không tải được danh mục")
+    try {
+      const data = await getAllCategories()
+      setCategories(data)
+    } catch (err) {
+      console.error("Fetch categories error", err)
+      message.error("Không tải được danh mục")
     }
   }
 
-  /* ================= SEARCH ================= */
   useEffect(() => {
-    const filtered = products.filter(
-      (p) =>
-        (p.productName ?? "")
-          .toLowerCase()
-          .includes(searchText.toLowerCase()) ||
-        (p.category ?? "")
-          .toLowerCase()
-          .includes(searchText.toLowerCase())
-    )
+    const fetchAllData = async () => {
+      await fetchProducts()
+      await fetchCategories()
+    }
+
+    fetchAllData()
+  }, [])
+
+
+
+  /* ================= SEARCH ================= */
+  const removeVietnameseTones = (str = "") =>
+    str
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+  useEffect(() => {
+    const keyword = removeVietnameseTones(searchText)
+
+    const filtered = products.filter((p) => {
+      const productName = removeVietnameseTones(p.productName ?? "")
+      const category = removeVietnameseTones(p.category ?? "")
+
+      return (
+        productName.includes(keyword) ||
+        category.includes(keyword)
+      )
+    })
+
     setFilteredProducts(filtered)
   }, [searchText, products])
+
 
   /* ================= SAVE ================= */
   const handleSave = async (values) => {

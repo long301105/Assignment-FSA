@@ -47,9 +47,7 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
-
-=======
-            <h1>Sign In</h1>
+            <h1>Log In </h1>
 
             {error && <p className="auth-error">{error}</p>}
 
@@ -79,7 +77,7 @@ const Login = () => {
               className="auth-submit-btn"
               disabled={loading}
             >
-              {loading ? "Signing in..." : "SIGN IN"}
+              {loading ? "Log in..." : "LOG IN"}
             </button>
           </form>
         </div>
