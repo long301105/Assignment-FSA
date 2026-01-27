@@ -10,6 +10,6 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     Category findByCateName(String cateName);
     List<Category> findByIsDeletedTrue();
     List<Category> findByIsDeletedFalse();
-    boolean existsByCateNameAndIsDeletedTrue(String categoryName);
+    boolean existsByCateNameAndIsDeletedFalse(String categoryName);
 
 }
