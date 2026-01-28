@@ -26,12 +26,13 @@ public class CategoryServiceImpl implements CategoryService {
     ProductRepository productRepo;
 
     @Override
-    public List<ProductResponse> getProductCategoryById(Long id) {
+    public CategoryResponse getProductCategoryById(Long id) {
         Category category = categoryRepository.findById(id).orElse(null);
-        return productRepo.findByCategory_IdAndStatusTrue(id)
+        List<ProductResponse> products = productRepo.findByCategory_IdAndStatusTrue(id)
                 .stream()
                 .map(ProductResponse::fromEntity)
                 .toList();
+        return mapToProductCateId(category, products);
     }
 
     @Override
@@ -124,5 +125,13 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository.existsByCateNameAndIsDeletedFalse(name);
     }
 
+    private CategoryResponse mapToProductCateId(Category category, List<ProductResponse> products) {
+        return CategoryResponse.builder()
+                .id(category.getId())
+                .name(category.getCateName())
+                .isDeleted(category.getIsDeleted())
+                .products(products)
+                .build();
+    }
 
 }

@@ -12,7 +12,7 @@ import java.util.List;
 @Service
 public interface CategoryService {
 
-    List<ProductResponse> getProductCategoryById(Long categoryId);
+    CategoryResponse getProductCategoryById(Long categoryId);
 
     CategoryResponse getCategoryByName(String categoryName);
 

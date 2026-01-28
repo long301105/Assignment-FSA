@@ -20,12 +20,8 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<List<ProductResponse>> getCategoryDetail(@PathVariable Long id) {
-        List<ProductResponse> response = categoryService.getProductCategoryById(id);
-        if (response.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(response);
+    public ResponseEntity<CategoryResponse> getCategoryDetail(@PathVariable Long id) {
+        return ResponseEntity.ok(categoryService.getProductCategoryById(id));
     }
 
     @GetMapping("/name")
