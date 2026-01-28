@@ -27,7 +27,7 @@ public class CategoryController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/name/{categoryName}")
+    @GetMapping("/name")
     public ResponseEntity<CategoryResponse> getCategoryByName(@PathVariable String categoryName) {
         CategoryResponse response = categoryService.getCategoryByName(categoryName);
         if (response == null) {
@@ -42,7 +42,7 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/create/{categoryName}")
+    @PostMapping("/create")
     public ResponseEntity<CategoryResponse> createCategory(
             @Valid @RequestBody CategoryRequest request) {
         return ResponseEntity.ok(categoryService.createCategory(request));
