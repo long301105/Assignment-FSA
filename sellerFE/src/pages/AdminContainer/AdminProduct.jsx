@@ -135,7 +135,10 @@ const AdminProducts = () => {
         stockQuantity: values.stockQuantity,
         categoryId: values.categoryId,
         description: values.description,
-        image: imageFile, // nếu null => giữ ảnh cũ
+        // image: imageFile, // nếu null => giữ ảnh cũ
+      }
+      if(imageFile){
+        payload.image = imageFile
       }
 
       // Kiểm tra categoryId hợp lệ

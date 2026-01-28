@@ -1,6 +1,7 @@
 package com.product.productapi.controllers;
 
 import com.product.productapi.dto.request.ProductRequest;
+import com.product.productapi.dto.request.UpdateProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.service.ProductService;
 import jakarta.validation.Valid;
@@ -58,7 +59,7 @@ public class ProductController {
     @PutMapping(value = "/{id}", consumes = "multipart/form-data")
     public ResponseEntity<ProductResponse> updateProduct(
             @PathVariable Long id,
-            @Valid @ModelAttribute ProductRequest request,
+            @Valid @ModelAttribute UpdateProductRequest request,
             @RequestPart(required = false) MultipartFile image
     ) throws IOException {
         return ResponseEntity.ok(productService.updateProduct(id, request, image));
