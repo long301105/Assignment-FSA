@@ -1,6 +1,7 @@
 package com.product.productapi.service.impl;
 
 import com.product.productapi.dto.request.ProductRequest;
+import com.product.productapi.dto.request.UpdateProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.entity.Category;
 import com.product.productapi.entity.Product;
@@ -81,7 +82,7 @@ public class ProductServiceImpl implements ProductService {
 
 
     @Override
-    public ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException {
+    public ProductResponse updateProduct(Long id, UpdateProductRequest request, MultipartFile image) throws IOException {
 
         Product existing = productRepository.findByIdAndStatusTrue(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));

@@ -1,6 +1,7 @@
 package com.product.productapi.service;
 
 import com.product.productapi.dto.request.ProductRequest;
+import com.product.productapi.dto.request.UpdateProductRequest;
 import com.product.productapi.dto.response.ProductResponse;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,7 +19,7 @@ public interface ProductService {
 //    ProductResponse getProductById(Long id);
 
     ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException;
-    ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException;
+    ProductResponse updateProduct(Long id, UpdateProductRequest request, MultipartFile image) throws IOException;
 
 
     void deleteProduct(Long id);
