@@ -17,4 +17,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findProductByCategory_CateName(String categoryName);
 
     boolean existsByCategory_IdAndStatusTrue(Long id);
+
+    List<Product> findByCategory_IdAndStatusTrue(Long id);
 }

@@ -2,6 +2,7 @@ package com.product.productapi.service.impl;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
+import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.entity.Category;
 import com.product.productapi.exceptions.AppException;
 import com.product.productapi.repository.CategoryRepository;
@@ -13,7 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -26,10 +26,12 @@ public class CategoryServiceImpl implements CategoryService {
     ProductRepository productRepo;
 
     @Override
-    public CategoryResponse getCategoryById(Long id) {
-        return categoryRepository.findById(id)
-                .map(CategoryResponse::fromEntity)
-                .orElse(null);
+    public List<ProductResponse> getProductCategoryById(Long id) {
+        Category category = categoryRepository.findById(id).orElse(null);
+        return productRepo.findByCategory_IdAndStatusTrue(id)
+                .stream()
+                .map(ProductResponse::fromEntity)
+                .toList();
     }
 
     @Override
