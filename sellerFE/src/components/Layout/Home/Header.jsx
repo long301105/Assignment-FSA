@@ -10,35 +10,40 @@ const Header = ({ products }) => {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    localStorage.removeItem("user"); // nếu bạn có lưu user
+    localStorage.removeItem("user"); 
     navigate("/");
   };
+  const handleSearch = () => {
+  if (search.trim() !== "") {
+      navigate(`/search?keyword=${encodeURIComponent(search)}`);
+    }
+  };
 
-  const navigate = useNavigate(); // Hook để navigate
+  const navigate = useNavigate(); 
 
-  // Hàm chuẩn hóa chuỗi: bỏ dấu, chuyển thường
+  
   const normalizeText = (text) => {
     return text
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, ""); // loại bỏ dấu
+      .replace(/[\u0300-\u036f]/g, ""); 
   };
 
-  // Filter sản phẩm theo search
+ 
   const filteredProducts = products?.filter((p) =>
     normalizeText(p.name).includes(normalizeText(search))
   );
   return (
     <header className="shopee-header">
 
-  {/* ===== TOP BAR ===== */}
+  
   <div className="header-top">
     <Container className="top-inner">
       <div className="top-left"> 
         
       </div>
 
-      {/* Navigation: Đăng ký và Đăng nhập */}
+    
       <div className="top-right">
         <a>Thông báo</a>
         <a>Hỗ trợ</a>
@@ -71,7 +76,7 @@ const Header = ({ products }) => {
       {/* LOGO */}
       <div className="logo">
         <div className="logo-box">S</div>
-        <span>Small Store</span>
+        <span>S Store</span>
       </div>
 
       {/* SEARCH */}
@@ -83,7 +88,7 @@ const Header = ({ products }) => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button onClick={() => console.log("Search:", filteredProducts)}>🔍</button>
+          <button onClick={handleSearch}>🔍</button>
         </div>
         </div>
 

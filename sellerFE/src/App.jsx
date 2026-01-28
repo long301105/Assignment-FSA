@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Home from './pages/HomeContainer/Home';
 import AdminLayout from './pages/AdminContainer/AdminLayout';
 import AdminProducts from './pages/AdminContainer/AdminProduct';
@@ -6,28 +6,29 @@ import Login from './pages/LoginContainer/Login';
 import Register from './pages/RegisterContainer/Register';
 import AdminCategory from './pages/AdminContainer/AdminCategory';
 import ProductDetail from './pages/ProductDetail/ProductDetail';
+import SearchResult from './pages/HomeContainer/sections/SearchResult';
+import SearchLayout from './components/Layout/Home/HeaderContainer';
+
 
 function App() {
   return (
-    // <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Redirect root to login */}
-          <Route path="/" element={<Home/>} />
-          <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          
-            <Route path="/admin" element={<AdminLayout/>} >
-             <Route path="/admin/product" element={<AdminProducts />} />
-             <Route path="/admin/category" element={<AdminCategory />} />
-            </Route>
-            
-          
+    <Router>
+      {/* Header luôn hiển thị ở mọi trang */}
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+         <Route 
+          path="/search" 
+          element={<SearchLayout><SearchResult /></SearchLayout>} />
 
-        </Routes>
-      </Router>
-    // </AuthProvider>
+        <Route path="/admin" element={<AdminLayout/>} >
+          <Route path="product" element={<AdminProducts />} />
+          <Route path="category" element={<AdminCategory />} />
+        </Route>
+      </Routes>
+    </Router>
   );
 }
 

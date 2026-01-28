@@ -38,7 +38,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        © 2026 Small Store. All rights reserved.
+        © 2026 S Store. All rights reserved.
       </div>
     </footer>
   )

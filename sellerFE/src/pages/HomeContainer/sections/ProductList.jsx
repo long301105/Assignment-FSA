@@ -6,7 +6,7 @@ import "./ProductList.css"
 const ITEMS_PER_PAGE = 48
 
 const ProductList = () => {
-  const [products, setProducts] = useState([]) // dữ liệu từ BE
+  const [products, setProducts] = useState([]) 
   const [page, setPage] = useState(1)
   const navigate = useNavigate()
 
@@ -31,7 +31,7 @@ const ProductList = () => {
     return pages
   }
 
-  /* ================= FETCH PRODUCTS ================= */
+  /*FETCH PRODUCTS */
   const fetchProducts = async () => {
     try {
       const data = await getAllProducts()
@@ -45,7 +45,7 @@ const ProductList = () => {
     fetchProducts()
   }, [])
 
-  /* ================= SCROLL WHEN PAGE CHANGES ================= */
+  /*SCROLL WHEN PAGE CHANGES*/
   useEffect(() => {
     window.scrollTo({ top: 500, behavior: "smooth" })
   }, [page])
@@ -77,7 +77,7 @@ const ProductList = () => {
               <div className="product-info">
                 <h3 className="product-title">{product.productName}</h3>
                 <div className="product-price">{product.price?.toLocaleString()}₫</div>
-                <div className="product-sold">Đã bán {product.stockQuantity}</div>
+                <div className="product-sold">Còn  {product.stockQuantity} Sản Phẩm</div>
               </div>
             </div>
           ))}

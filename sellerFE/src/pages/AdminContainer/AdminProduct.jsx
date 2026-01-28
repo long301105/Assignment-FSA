@@ -180,7 +180,7 @@ const AdminProducts = () => {
     {
       title: "Giá",
       dataIndex: "price",
-      render: (p) => p?.toLocaleString(),
+      render: (p) =>  p?.toLocaleString("vi-VN", { style: "currency", currency: "VND" }) || "—",
     },
     { title: "Tồn kho", dataIndex: "stockQuantity" },
     {

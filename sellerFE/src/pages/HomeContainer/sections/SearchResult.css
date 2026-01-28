@@ -1,0 +1,217 @@
+:root {
+  --shopee-orange: #ee4d2d;
+  --bg-light: #f5f5f5;
+}
+
+.search-page-container {
+  background-color: var(--bg-light);
+  padding: 20px 0;
+  min-height: 100vh;
+}
+
+.search-inner-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+}
+
+/* Sidebar */
+.search-sidebar {
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.filter-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-group {
+  border-bottom: 1px solid #e0e0e0;
+  padding: 15px 0;
+}
+
+.filter-group h4 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.search-main {
+  flex-grow: 1;
+}
+
+.search-hint {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #555;
+}
+
+.sort-bar {
+  background: #ededed;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.sort-label { font-size: 14px; color: #555; margin-right: 5px; }
+
+.sort-btn {
+  background: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.sort-btn.active {
+  background: var(--shopee-orange);
+  color: white;
+}
+
+/* Grid & Card */
+.shopee-product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 cột như Shopee */
+  gap: 10px;
+}
+
+.shopee-product-card {
+  background: white;
+  border: 1px solid transparent;
+  transition: transform 0.1s;
+  cursor: pointer;
+  position: relative;
+}
+
+.shopee-product-card:hover {
+  border-color: var(--shopee-orange);
+  transform: translateY(-1px);
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.product-img-box {
+  width: 100%;
+  aspect-ratio: 1/1;
+  position: relative;
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discount-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255, 212, 36, 0.9);
+  color: var(--shopee-orange);
+  font-size: 12px;
+  padding: 2px 4px;
+  font-weight: bold;
+}
+
+.product-details {
+  padding: 8px;
+}
+
+.product-name-shopee {
+  font-size: 12px;
+  line-height: 14px;
+  height: 28px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-bottom: 8px;
+}
+
+.product-price-row {
+  color: var(--shopee-orange);
+}
+
+.price { font-size: 16px; }
+
+.product-footer-shopee {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 12px;
+  color: rgba(0,0,0,.54);
+}
+
+/* Pagination */
+.shopee-pagination {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.shopee-pagination button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  padding: 5px 15px;
+}
+
+.shopee-pagination button.active {
+  background: var(--shopee-orange);
+  color: white;
+  border-radius: 2px;
+}
+.clear-filter-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 12px;
+
+  background-color: #ee4d2d; /* màu cam Shopee */
+  color: #fff;
+
+  border: none;
+  border-radius: 4px;
+
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.clear-filter-btn:hover {
+  background-color: #d73211;
+}
+
+/* Active (khi bấm) */
+.clear-filter-btn:active {
+  transform: scale(0.97);
+}
+
+/* Focus */
+.clear-filter-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(238, 77, 45, 0.3);
+}
