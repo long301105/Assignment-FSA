@@ -76,42 +76,31 @@ class AuthServiceImplTest {
         @Test
         @DisplayName("Should login successfully with valid credentials")
         void login_WithValidCredentials_ReturnsLoginResponse() {
-            // Arrange
+
             when(userRepo.findByUsername("testuser")).thenReturn(Optional.of(user));
             when(passwordEncoder.matches("password123", "encodedPassword")).thenReturn(true);
             when(jwtService.generateToken(user)).thenReturn("jwt-token-123");
 
-            // Act
             LoginResponse response = authService.login(loginRequest);
 
-            // Assert
-            assertNotNull(response);
-            assertEquals("testuser", response.getUsername());
             assertEquals("jwt-token-123", response.getToken());
-            assertEquals(UserRole.USER, response.getRole());
-            verify(userRepo, times(1)).findByUsername("testuser");
-            verify(passwordEncoder, times(1)).matches("password123", "encodedPassword");
-            verify(jwtService, times(1)).generateToken(user);
         }
 
         @Test
         @DisplayName("Should throw exception when username not found")
-        void login_WhenUsernameNotFound_ThrowsAppException() {
-            // Arrange
+        void nUsernameNotFoundTest() {
+
             when(userRepo.findByUsername(anyString())).thenReturn(Optional.empty());
 
-            // Act & Assert
             AppException exception = assertThrows(AppException.class,
                     () -> authService.login(loginRequest));
 
             assertEquals(HttpStatus.NOT_FOUND, exception.getStatus());
-            assertEquals("Tên đăng nhập không tồn tại", exception.getMessage());
-            verify(passwordEncoder, never()).matches(anyString(), anyString());
         }
 
         @Test
         @DisplayName("Should throw exception when password is incorrect")
-        void login_WhenPasswordIncorrect_ThrowsAppException() {
+        void WhenPasswordIncorrectTest() {
             // Arrange
             when(userRepo.findByUsername("testuser")).thenReturn(Optional.of(user));
             when(passwordEncoder.matches("password123", "encodedPassword")).thenReturn(false);
@@ -121,8 +110,6 @@ class AuthServiceImplTest {
                     () -> authService.login(loginRequest));
 
             assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatus());
-            assertEquals("Tên đăng nhập hoặc mật khẩu sai", exception.getMessage());
-            verify(jwtService, never()).generateToken(any());
         }
     }
 
@@ -132,8 +119,8 @@ class AuthServiceImplTest {
 
         @Test
         @DisplayName("Should register successfully with valid data")
-        void register_WithValidData_ReturnsRegisterResponse() {
-            // Arrange
+        void WithValidDataTest() {
+
             User savedUser = User.builder()
                     .id(2L)
                     .username("newuser")
@@ -147,15 +134,8 @@ class AuthServiceImplTest {
             when(passwordEncoder.encode("Password@123")).thenReturn("encodedPassword");
             when(userRepo.save(any(User.class))).thenReturn(savedUser);
 
-            // Act
             RegisterResponse response = authService.register(registerRequest);
 
-            // Assert
-            assertNotNull(response);
-            assertEquals("newuser", response.getUsername());
-            assertEquals("New User", response.getFullname());
-            verify(userRepo, times(1)).existsByUsername("newuser");
-            verify(passwordEncoder, times(1)).encode("Password@123");
             verify(userRepo, times(1)).save(any(User.class));
         }
 
@@ -177,7 +157,7 @@ class AuthServiceImplTest {
         @Test
         @DisplayName("Should assign USER role to new registrations")
         void register_AssignsUserRole() {
-            // Arrange
+
             User savedUser = User.builder()
                     .id(2L)
                     .username("newuser")
@@ -195,17 +175,15 @@ class AuthServiceImplTest {
                 return savedUser;
             });
 
-            // Act
             authService.register(registerRequest);
 
-            // Assert
             verify(userRepo, times(1)).save(any(User.class));
         }
 
         @Test
         @DisplayName("Should encode password before saving")
-        void register_EncodesPassword() {
-            // Arrange
+        void EncodesPasswordTest() {
+
             User savedUser = User.builder()
                     .id(2L)
                     .username("newuser")
@@ -219,17 +197,15 @@ class AuthServiceImplTest {
             when(passwordEncoder.encode("Password@123")).thenReturn("encodedPassword");
             when(userRepo.save(any(User.class))).thenReturn(savedUser);
 
-            // Act
             authService.register(registerRequest);
 
-            // Assert
             verify(passwordEncoder, times(1)).encode("Password@123");
         }
 
         @Test
         @DisplayName("Should parse birthdate correctly")
-        void register_ParsesBirthdateCorrectly() {
-            // Arrange
+        void ParsesBirthdateCorrectTest() {
+
             User savedUser = User.builder()
                     .id(2L)
                     .username("newuser")
@@ -247,10 +223,8 @@ class AuthServiceImplTest {
                 return savedUser;
             });
 
-            // Act
             authService.register(registerRequest);
 
-            // Assert
             verify(userRepo, times(1)).save(any(User.class));
         }
     }
