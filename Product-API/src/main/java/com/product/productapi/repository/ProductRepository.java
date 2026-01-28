@@ -10,7 +10,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByStatusTrue();
 
-//    Optional<Product> findByIdAndStatusTrue(Long id);
+    Optional<Product> findByIdAndStatusTrue(Long id);
 
     Optional<Product> findByIdAndStatusFalse(Long id);
 

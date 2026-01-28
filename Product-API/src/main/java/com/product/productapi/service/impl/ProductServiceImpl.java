@@ -26,12 +26,12 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
     private final CloudinaryService cloudinaryService;
 
-    @Override
-    public ProductResponse getProductDetail(Long id) {
-        Product product = productRepository.findByIdAndStatusFalse(id)
-                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm"));
-        return ProductResponse.fromEntity(product);
-    }
+        @Override
+        public ProductResponse getProductDetail(Long id) {
+            Product product = productRepository.findByIdAndStatusTrue(id)
+                    .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm"));
+            return ProductResponse.fromEntity(product);
+        }
 
     @Override
     public List<ProductResponse> searchProducts(String name) {
@@ -83,7 +83,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException {
 
-        Product existing = productRepository.findByIdAndStatusFalse(id)
+        Product existing = productRepository.findByIdAndStatusTrue(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
 
         existing.setProductName(request.getProductName());
@@ -108,7 +108,7 @@ public class ProductServiceImpl implements ProductService {
     @PreAuthorize("hasRole('ADMIN')")
     @Override
     public void deleteProduct(Long id) {
-        Product product = productRepository.findByIdAndStatusFalse(id)
+        Product product = productRepository.findByIdAndStatusTrue(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
 
         product.setStatus(false);
