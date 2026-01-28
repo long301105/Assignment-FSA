@@ -8,11 +8,19 @@ import java.util.Optional;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    List<Product> findByDeletedFalse();
+    List<Product> findByStatusTrue();
 
-    Optional<Product> findByIdAndDeletedFalse(Long id);
+//    Optional<Product> findByIdAndStatusTrue(Long id);
 
-    List<Product> findByProductNameContainingIgnoreCase(String name);
+    Optional<Product> findByIdAndStatusFalse(Long id);
+
+    List<Product> findByProductNameContainingIgnoreCaseAndStatusTrue(String name);
+
+//    List<Product> findByProductNameContainingIgnoreCase(String name);
 
     List<Product> findProductByCategory_CateName(String categoryName);
+
+    boolean existsByCategory_IdAndStatusTrue(Long id);
+
+    List<Product> findByCategory_IdAndStatusTrue(Long id);
 }

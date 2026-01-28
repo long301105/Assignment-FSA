@@ -2,10 +2,15 @@ package com.product.productapi.service.impl;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
+import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.entity.Category;
+import com.product.productapi.exceptions.AppException;
 import com.product.productapi.repository.CategoryRepository;
+import com.product.productapi.repository.ProductRepository;
 import com.product.productapi.service.CategoryService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,13 +19,20 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository categoryRepository;
+    @Autowired
+    CategoryRepository categoryRepository;
+
+    @Autowired
+    ProductRepository productRepo;
 
     @Override
-    public CategoryResponse getCategoryById(Long id) {
-        return categoryRepository.findById(id)
-                .map(CategoryResponse::fromEntity)
-                .orElse(null);
+    public CategoryResponse getProductCategoryById(Long id) {
+        Category category = categoryRepository.findById(id).orElse(null);
+        List<ProductResponse> products = productRepo.findByCategory_IdAndStatusTrue(id)
+                .stream()
+                .map(ProductResponse::fromEntity)
+                .toList();
+        return mapToProductCateId(category, products);
     }
 
     @Override
@@ -62,13 +74,17 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryResponse deleteCategory(Long id) {
-        return categoryRepository.findById(id)
-                .map(category -> {
-                    category.setIsDeleted(true);
-                    Category updatedCategory = categoryRepository.save(category);
-                    return CategoryResponse.fromEntity(updatedCategory);
-                })
-                .orElse(null);
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
+
+        boolean hasProduct = productRepo.existsByCategory_IdAndStatusTrue(id);
+
+        if(hasProduct) {
+            throw new AppException(HttpStatus.CONFLICT,"Cannot delete category because it still contains products");
+        }
+        category.setIsDeleted(true);
+        Category updatedCategory = categoryRepository.save(category);
+        return CategoryResponse.fromEntity(updatedCategory);
     }
 
 
@@ -109,5 +125,13 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository.existsByCateNameAndIsDeletedFalse(name);
     }
 
+    private CategoryResponse mapToProductCateId(Category category, List<ProductResponse> products) {
+        return CategoryResponse.builder()
+                .id(category.getId())
+                .name(category.getCateName())
+                .isDeleted(category.getIsDeleted())
+                .products(products)
+                .build();
+    }
 
 }

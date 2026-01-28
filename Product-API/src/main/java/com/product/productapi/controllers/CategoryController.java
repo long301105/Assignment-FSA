@@ -2,6 +2,7 @@ package com.product.productapi.controllers;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
+import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,14 +21,10 @@ public class CategoryController {
 
     @GetMapping("/{id}")
     public ResponseEntity<CategoryResponse> getCategoryDetail(@PathVariable Long id) {
-        CategoryResponse response = categoryService.getCategoryById(id);
-        if (response == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(categoryService.getProductCategoryById(id));
     }
 
-    @GetMapping("/name/{categoryName}")
+    @GetMapping("/name")
     public ResponseEntity<CategoryResponse> getCategoryByName(@PathVariable String categoryName) {
         CategoryResponse response = categoryService.getCategoryByName(categoryName);
         if (response == null) {

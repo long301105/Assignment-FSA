@@ -28,14 +28,15 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponse getProductDetail(Long id) {
-        Product product = productRepository.findByIdAndDeletedFalse(id)
+        Product product = productRepository.findByIdAndStatusFalse(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm"));
         return ProductResponse.fromEntity(product);
     }
 
     @Override
     public List<ProductResponse> searchProducts(String name) {
-        return productRepository.findByProductNameContainingIgnoreCase(name)
+        return productRepository
+                .findByProductNameContainingIgnoreCaseAndStatusTrue(name)
                 .stream()
                 .map(ProductResponse::fromEntity)
                 .toList();
@@ -43,7 +44,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<ProductResponse> getAllProducts() {
-        return productRepository.findByDeletedFalse()
+        return productRepository.findByStatusTrue()
                 .stream()
                 .map(ProductResponse::fromEntity)
                 .toList();
@@ -54,6 +55,11 @@ public class ProductServiceImpl implements ProductService {
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
+
+        if(Boolean.TRUE.equals(category.getIsDeleted())) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "Category is deleted!");
+        }
+
 
         String imageUrl = null;
         if (image != null && !image.isEmpty()) {
@@ -67,7 +73,7 @@ public class ProductServiceImpl implements ProductService {
                 .imageUrl(imageUrl)
                 .description(request.getDescription())
                 .category(category)
-                .deleted(false)
+                .status(true)
                 .build();
 
         return ProductResponse.fromEntity(productRepository.save(product));
@@ -77,7 +83,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse updateProduct(Long id, ProductRequest request, MultipartFile image) throws IOException {
 
-        Product existing = productRepository.findByIdAndDeletedFalse(id)
+        Product existing = productRepository.findByIdAndStatusFalse(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
 
         existing.setProductName(request.getProductName());
@@ -102,10 +108,10 @@ public class ProductServiceImpl implements ProductService {
     @PreAuthorize("hasRole('ADMIN')")
     @Override
     public void deleteProduct(Long id) {
-        Product product = productRepository.findByIdAndDeletedFalse(id)
+        Product product = productRepository.findByIdAndStatusFalse(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
 
-        product.setDeleted(true);
+        product.setStatus(false);
         productRepository.save(product);
     }
 
@@ -118,7 +124,7 @@ public class ProductServiceImpl implements ProductService {
         if (category != null && category.getIsDeleted() == false) {
             List<Product> products = productRepository.findProductByCategory_CateName(categoryName);
             List<Product> activeProducts = products.stream()
-                    .filter(product -> product.getDeleted()!= true)
+                    .filter(product -> product.getStatus() != false)
                     .toList();
             if (!products.isEmpty()) {
                 return activeProducts.stream()

@@ -2,6 +2,7 @@ package com.product.productapi.service;
 
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
+import com.product.productapi.dto.response.ProductResponse;
 import com.product.productapi.entity.Category;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +12,7 @@ import java.util.List;
 @Service
 public interface CategoryService {
 
-    CategoryResponse getCategoryById(Long categoryId);
+    CategoryResponse getProductCategoryById(Long categoryId);
 
     CategoryResponse getCategoryByName(String categoryName);
 
@@ -30,6 +31,8 @@ public interface CategoryService {
     CategoryResponse restoreCategory(Long id);
 
     boolean existsByName(String name);
+
+
 
 }
 

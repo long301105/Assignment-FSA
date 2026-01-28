@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -14,6 +16,7 @@ public class CategoryResponse {
     private Long id;
     private String name;
     private Boolean isDeleted;
+    private List<ProductResponse> products;
 
     public static CategoryResponse fromEntity(Category category) {
         return CategoryResponse.builder()
