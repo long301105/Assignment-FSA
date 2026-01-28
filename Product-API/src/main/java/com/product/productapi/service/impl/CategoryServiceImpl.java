@@ -27,7 +27,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryResponse getProductCategoryById(Long id) {
-        Category category = categoryRepository.findById(id).orElse(null);
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found with id: " + id));
         List<ProductResponse> products = productRepo.findByCategory_IdAndStatusTrue(id)
                 .stream()
                 .map(ProductResponse::fromEntity)
@@ -39,17 +40,25 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryResponse getCategoryByName(String categoryName) {
         Category category = categoryRepository.findByCateName(categoryName);
         if (category == null) {
-            return null;
+            throw new AppException(HttpStatus.NOT_FOUND, "Category not found with name: " + categoryName);
         }
         return CategoryResponse.fromEntity(category);
     }
 
     @Override
     public CategoryResponse createCategory(CategoryRequest categoryRequest) {
-        if(categoryRepository.findByCateName(categoryRequest.getCategoryName()) != null) {
-            Category category = categoryRepository.findByCateName(categoryRequest.getCategoryName());
-            category.setIsDeleted(false);
-            return CategoryResponse.fromEntity(categoryRepository.save(category));
+        if (categoryRequest.getCategoryName() == null || categoryRequest.getCategoryName().trim().isEmpty()) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "Category name must not be empty");
+        }
+
+        Category existingCategory = categoryRepository.findByCateName(categoryRequest.getCategoryName());
+        if (existingCategory != null) {
+            if (!existingCategory.getIsDeleted()) {
+                throw new AppException(HttpStatus.CONFLICT, "Category already exists with name: " + categoryRequest.getCategoryName());
+            }
+            // Restore deleted category
+            existingCategory.setIsDeleted(false);
+            return CategoryResponse.fromEntity(categoryRepository.save(existingCategory));
         }
 
         Category category = Category.builder()
@@ -63,13 +72,22 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryResponse updateCategory(Long id, CategoryRequest categoryRequest) {
-        return categoryRepository.findById(id)
-                .map(category -> {
-                    category.setCateName(categoryRequest.getCategoryName());
-                    Category updatedCategory = categoryRepository.save(category);
-                    return CategoryResponse.fromEntity(updatedCategory);
-                })
-                .orElse(null);
+        if (categoryRequest.getCategoryName() == null || categoryRequest.getCategoryName().trim().isEmpty()) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "Category name must not be empty");
+        }
+
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found with id: " + id));
+
+        // Check if another category with the same name exists
+        Category existingCategory = categoryRepository.findByCateName(categoryRequest.getCategoryName());
+        if (existingCategory != null && !existingCategory.getId().equals(id)) {
+            throw new AppException(HttpStatus.CONFLICT, "Category already exists with name: " + categoryRequest.getCategoryName());
+        }
+
+        category.setCateName(categoryRequest.getCategoryName());
+        Category updatedCategory = categoryRepository.save(category);
+        return CategoryResponse.fromEntity(updatedCategory);
     }
 
     @Override
@@ -112,12 +130,15 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryResponse restoreCategory(Long id) {
-        return categoryRepository.findById(id)
-                .map(category -> {
-                    category.setIsDeleted(false);
-                    return CategoryResponse.fromEntity(categoryRepository.save(category));
-                })
-                .orElse(null);
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found with id: " + id));
+
+        if (!category.getIsDeleted()) {
+            throw new AppException(HttpStatus.BAD_REQUEST, "Category is already active");
+        }
+
+        category.setIsDeleted(false);
+        return CategoryResponse.fromEntity(categoryRepository.save(category));
     }
 
     @Override
