@@ -10,6 +10,14 @@ const SearchLayout = ({ children }) => {
     </>
   );
 };
+const ProductDetai= ({ children }) => {
+  return (
+    <>
+      <Header /> 
+      <main>{children}</main>
+    </>
+  );
+};
 
 export default SearchLayout;
 

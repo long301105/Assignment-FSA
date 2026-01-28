@@ -16,13 +16,11 @@ function App() {
       {/* Header luôn hiển thị ở mọi trang */}
       <Routes>
         <Route path="/" element={<Home/>} />
-        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/product/:id" element={<SearchLayout><ProductDetail /></SearchLayout>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
          <Route 
-          path="/search" 
-          element={<SearchLayout><SearchResult /></SearchLayout>} />
-
+          path="/search"element={<SearchLayout><SearchResult /></SearchLayout>} />
         <Route path="/admin" element={<AdminLayout/>} >
           <Route path="product" element={<AdminProducts />} />
           <Route path="category" element={<AdminCategory />} />

@@ -74,9 +74,9 @@ const Header = ({ products }) => {
       <div className="header-middle">
 
       {/* LOGO */}
-      <div className="logo">
-        <div className="logo-box">S</div>
-        <span>S Store</span>
+      <div className="logo" onClick={() => navigate(`/`)} >
+        <div className="logo-box" >S</div>
+        <span>S Store </span>
       </div>
 
       {/* SEARCH */}

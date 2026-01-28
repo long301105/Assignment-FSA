@@ -51,9 +51,14 @@ const Register = () => {
       alert("Đăng ký thành công! Vui lòng đăng nhập.")
       navigate("/login")
     } catch (err) {
-      // log message BE trả về
-      console.error("Register error:", err.message)
-      alert(err.message)
+        console.error("Register error:", err)
+
+        const message =
+          err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Đăng ký thất bại"
+
+        alert(message)
     } finally {
       setLoading(false)
     }

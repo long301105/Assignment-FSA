@@ -17,7 +17,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-column">
-          <h4>VỀ SMALL STORE</h4>
+          <h4>VỀ S STORE</h4>
           <ul>
             <li>Giới thiệu</li>
             <li>Tuyển dụng</li>

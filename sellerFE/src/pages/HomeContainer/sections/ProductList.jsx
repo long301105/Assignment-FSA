@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { getAllProducts } from "../../../api/Product" 
 import "./ProductList.css"
 
-const ITEMS_PER_PAGE = 48
+const ITEMS_PER_PAGE = 12
 
 const ProductList = () => {
   const [products, setProducts] = useState([]) 

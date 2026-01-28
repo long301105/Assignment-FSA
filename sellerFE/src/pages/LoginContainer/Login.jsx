@@ -34,8 +34,16 @@ const Login = () => {
         navigate("/");
       }
     } catch (err) {
-      setError(err.message || "Login failed");
-    } finally {
+        console.log("Login error:", err);
+
+        const message =
+          err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Login failed";
+
+        setError(message);
+      }
+      finally {
       setLoading(false);
     }
 
