@@ -42,9 +42,10 @@ public class CategoryController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/create/{categoryName}")
+    @PostMapping("/create")
     public ResponseEntity<CategoryResponse> createCategory(
             @Valid @RequestBody CategoryRequest request) {
+        System.out.println("Received categoryName: " + request.getCategoryName());
         return ResponseEntity.ok(categoryService.createCategory(request));
     }
 
