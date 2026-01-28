@@ -20,6 +20,7 @@ import {
   restoreCategory,
 } from "../../api/Category"
 import "./AdminCategory.css";
+
 const AdminCategory = () => {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(false)
@@ -37,7 +38,6 @@ const AdminCategory = () => {
         activeTab === "active"
           ? await getActiveCategories()
           : await getInactiveCategories()
-
       setCategories(data)
     } catch (err) {
       message.error("Không tải được danh mục")
@@ -74,7 +74,7 @@ const AdminCategory = () => {
         await updateCategory(editingCategory.id, values.categoryName)
         message.success("Cập nhật danh mục thành công")
       } else {
-        await createCategory(values.categoryName)
+        await createCategory(values.categoryName) // path param
         message.success("Tạo danh mục thành công")
       }
 
@@ -126,13 +126,9 @@ const AdminCategory = () => {
         <Space>
           {activeTab === "active" ? (
             <>
-              <Button
-                type="primary"
-                onClick={() => handleOpenEdit(record)}
-              >
+              <Button type="primary" onClick={() => handleOpenEdit(record)}>
                 Sửa
               </Button>
-
               <Popconfirm
                 title="Bạn chắc chắn muốn xóa?"
                 onConfirm={() => handleDelete(record.id)}
@@ -141,9 +137,7 @@ const AdminCategory = () => {
               </Popconfirm>
             </>
           ) : (
-            <Button onClick={() => handleRestore(record.id)}>
-              Khôi phục
-            </Button>
+            <Button onClick={() => handleRestore(record.id)}>Khôi phục</Button>
           )}
         </Space>
       ),
@@ -151,7 +145,7 @@ const AdminCategory = () => {
   ]
 
   return (
-    <div className="admin-category" >
+    <div className="admin-category">
       <h2>Quản lý danh mục</h2>
 
       <Tabs
@@ -192,9 +186,7 @@ const AdminCategory = () => {
           <Form.Item
             name="categoryName"
             label="Tên danh mục"
-            rules={[
-              { required: true, message: "Vui lòng nhập tên danh mục" },
-            ]}
+            rules={[{ required: true, message: "Vui lòng nhập tên danh mục" }]}
           >
             <Input placeholder="Nhập tên danh mục" />
           </Form.Item>

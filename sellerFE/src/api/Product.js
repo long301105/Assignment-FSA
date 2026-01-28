@@ -86,10 +86,10 @@ export const deleteProduct = async (id) => {
 }
 
 /* ================= SEARCH PRODUCT ================= */
-export const searchProducts = async (name) => {
+export const searchProducts = async (id) => {
   try {
-    const res = await api.get(`${BASE_URL}/search`, {
-      params: { name },
+    const res = await api.get(`${BASE_URL}/${id}`, {
+      params: {id},
     })
     return res.data
   } catch (err) {
@@ -98,3 +98,12 @@ export const searchProducts = async (name) => {
   }
 }
 
+/* ================= SEARCH BY CATEGORY ================= */
+export const searchProductsByCategory = async (categoryName) => {
+  try {
+    const res = await api.get(`${BASE_URL}/searchProductByCate/category/${categoryName}`);
+    return res.data;
+  } catch (err) {
+    throw err;
+  }
+}

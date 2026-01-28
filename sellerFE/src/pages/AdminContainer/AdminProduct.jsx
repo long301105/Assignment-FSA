@@ -25,14 +25,14 @@ import {
   updateProduct,
   deleteProduct,
 } from "../../api/Product"
-import { getAllCategories } from "../../api/Category"
+import { getActiveCategories } from "../../api/Category"
 import "./AdminProduct.css"
 
 /* ================= MAP DATA ================= */
 const mapProductFromApi = (p) => ({
   id: p.id,
   productName: p.productName,
-  categoryId: p.categoryId,
+  categoryId: p.categoryId ? Number(p.categoryId) : null, // đảm bảo kiểu number
   category: p.categoryName,
   price: p.price,
   stockQuantity: p.stockQuantity,
@@ -51,7 +51,6 @@ const AdminProducts = () => {
   const [form] = Form.useForm()
 
   /* ================= FETCH ================= */
-  
   const fetchProducts = async () => {
     try {
       const data = await getAllProducts()
@@ -60,12 +59,13 @@ const AdminProducts = () => {
       setFilteredProducts(mapped)
     } catch (err) {
       console.error(err)
+      message.error("Không tải được sản phẩm")
     }
   }
 
   const fetchCategories = async () => {
     try {
-      const data = await getAllCategories()
+      const data = await getActiveCategories()
       setCategories(data)
     } catch (err) {
       console.error("Fetch categories error", err)
@@ -78,11 +78,8 @@ const AdminProducts = () => {
       await fetchProducts()
       await fetchCategories()
     }
-
     fetchAllData()
   }, [])
-
-
 
   /* ================= SEARCH ================= */
   const removeVietnameseTones = (str = "") =>
@@ -92,65 +89,75 @@ const AdminProducts = () => {
       .replace(/đ/g, "d")
       .replace(/Đ/g, "D")
       .toLowerCase()
+
   useEffect(() => {
     const keyword = removeVietnameseTones(searchText)
-
     const filtered = products.filter((p) => {
       const productName = removeVietnameseTones(p.productName ?? "")
       const category = removeVietnameseTones(p.category ?? "")
-
-      return (
-        productName.includes(keyword) ||
-        category.includes(keyword)
-      )
+      return productName.includes(keyword) || category.includes(keyword)
     })
-
     setFilteredProducts(filtered)
   }, [searchText, products])
 
+  /* ================= AUTO-FILL FORM WHEN EDIT ================= */
+  useEffect(() => {
+    if (editingProduct && categories.length > 0) {
+      form.setFieldsValue({
+        productName: editingProduct.productName,
+        price: editingProduct.price,
+        stockQuantity: editingProduct.stockQuantity,
+        categoryId: editingProduct.categoryId, // auto-select current category
+        description: editingProduct.description,
+        image: [], // Upload không reset
+      })
+    }
+  }, [editingProduct, categories, form])
 
   /* ================= SAVE ================= */
   const handleSave = async (values) => {
-  try {
-    const imageFile =
-      values.image && values.image.length > 0
-        ? values.image[0].originFileObj
-        : null
+    try {
+      const imageFile =
+        values.image && values.image.length > 0
+          ? values.image[0].originFileObj
+          : null
 
-    console.log("IMAGE FILE:", imageFile) 
+      const payload = {
+        productName: values.productName,
+        price: values.price,
+        stockQuantity: values.stockQuantity,
+        categoryId: values.categoryId,
+        description: values.description,
+        image: imageFile, // nếu null => giữ ảnh cũ
+      }
 
-    const payload = {
-      productName: values.productName,
-      price: values.price,
-      stockQuantity: values.stockQuantity,
-      categoryId: values.categoryId,
-      description: values.description,
-      image: imageFile,
+      // Kiểm tra categoryId hợp lệ
+      if (!categories.find((c) => c.id === values.categoryId)) {
+        message.error("Danh mục không hợp lệ")
+        return
+      }
+
+      if (editingProduct) {
+        await updateProduct(editingProduct.id, payload)
+        message.success("Cập nhật sản phẩm thành công")
+      } else {
+        if (!imageFile) {
+          message.error("Ảnh là bắt buộc khi tạo sản phẩm mới")
+          return
+        }
+        await createProduct(payload)
+        message.success("Thêm sản phẩm thành công")
+      }
+
+      await fetchProducts()
+      setIsModalOpen(false)
+      setEditingProduct(null)
+      form.resetFields()
+    } catch (err) {
+      console.error("Save product error", err)
+      message.error("Lưu sản phẩm thất bại")
     }
-
-    if (!imageFile && !editingProduct) {
-      message.error("Ảnh là bắt buộc")
-      return
-    }
-
-    if (editingProduct) {
-      await updateProduct(editingProduct.id, payload)
-      message.success("Cập nhật sản phẩm thành công")
-    } else {
-      await createProduct(payload)
-      message.success("Thêm sản phẩm thành công")
-    }
-
-    await fetchProducts()
-    setIsModalOpen(false)
-    setEditingProduct(null)
-    form.resetFields()
-  } catch (err) {
-    console.error("Save product error", err)
-    message.error("Lưu sản phẩm thất bại")
   }
-}
-
 
   /* ================= DELETE ================= */
   const handleDelete = async (id) => {
@@ -207,13 +214,6 @@ const AdminProducts = () => {
               onClick={() => {
                 setEditingProduct(record)
                 setIsModalOpen(true)
-                form.setFieldsValue({
-                  productName: record.productName,
-                  price: record.price,
-                  stockQuantity: record.stockQuantity,
-                  categoryId: record.categoryId,
-                  description: record.description,
-                })
               }}
             />
           </Tooltip>
@@ -291,24 +291,32 @@ const AdminProducts = () => {
           <Form.Item
             name="categoryId"
             label="Danh mục"
-            rules={[{ required: true, message: "Vui lòng chọn danh mục" }]}
+            rules={[
+              { required: true, message: "Vui lòng chọn danh mục" },
+              {
+                validator(_, value) {
+                  if (!value) return Promise.reject("Vui lòng chọn danh mục")
+                  if (!categories.find((c) => c.id === value)) {
+                    return Promise.reject("Danh mục không hợp lệ")
+                  }
+                  return Promise.resolve()
+                },
+              },
+            ]}
           >
             <Select
+              key={categories.map((c) => c.id).join("-")}
               placeholder="Chọn danh mục"
               loading={categories.length === 0}
               showSearch
               optionFilterProp="label"
-              dropdownStyle={{
-                maxHeight: 220, 
-                overflow: "auto",
-              }}
-              options={categories.map((c) => ({
-                value: c.id,
-                label: c.name,
-              }))}
+              dropdownStyle={{ maxHeight: 220, overflow: "auto" }}
+              options={categories.map((c) => ({ value: Number(c.id), label: c.name }))}
+              filterOption={(input, option) =>
+                option.label.toLowerCase().includes(input.toLowerCase())
+              }
             />
           </Form.Item>
-
 
           <Form.Item
             name="price"
@@ -329,34 +337,33 @@ const AdminProducts = () => {
           <Form.Item name="description" label="Mô tả">
             <Input.TextArea rows={3} />
           </Form.Item>
-          {/* auto select ảnh đã chọn */}
-            {editingProduct?.imageUrl && (
-              <div style={{ marginBottom: 8 }}>
-                <div style={{ fontSize: 12, color: "#888" }}>
-                  Ảnh hiện tại:
-                </div>
-                <img
-                  src={editingProduct.imageUrl}
-                  alt=""
-                  style={{
-                    width: 120,
-                    height: 80,
-                    objectFit: "cover",
-                    borderRadius: 6,
-                    border: "1px solid #eee",
-                  }}
-                />
-              </div>
-            )}
+
+          {editingProduct?.imageUrl && (
+            <div style={{ marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: "#888" }}>Ảnh hiện tại:</div>
+              <img
+                src={editingProduct.imageUrl}
+                alt=""
+                style={{
+                  width: 120,
+                  height: 80,
+                  objectFit: "cover",
+                  borderRadius: 6,
+                  border: "1px solid #eee",
+                }}
+              />
+            </div>
+          )}
 
           <Form.Item
             name="image"
             label="Hình ảnh"
             valuePropName="fileList"
             getValueFromEvent={(e) => e?.fileList}
-            rules={editingProduct
-              ? [] 
-              : [{ required: true, message: "Vui lòng chọn ảnh" }]
+            rules={
+              editingProduct
+                ? [] // update => không required
+                : [{ required: true, message: "Vui lòng chọn ảnh" }]
             }
           >
             <Upload beforeUpload={() => false} maxCount={1} listType="picture">
@@ -366,7 +373,11 @@ const AdminProducts = () => {
 
           <div style={{ textAlign: "right" }}>
             <Button
-              onClick={() => setIsModalOpen(false)}
+              onClick={() => {
+                setIsModalOpen(false)
+                setEditingProduct(null)
+                form.resetFields()
+              }}
               style={{ marginRight: 8 }}
             >
               Hủy

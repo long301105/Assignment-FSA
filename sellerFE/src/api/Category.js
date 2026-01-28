@@ -6,10 +6,9 @@ const BASE_URL = "/v1/categories"
 export const getAllCategories = async () => {
   try {
     const res = await api.get(`${BASE_URL}`)
-    console.log("getAllCategories success", res.data)
     return res.data
   } catch (err) {
-    console.error("getAllCategories error", err)
+    console.error('ErrorGetAll',err)
     throw err
   }
 }
@@ -17,11 +16,10 @@ export const getAllCategories = async () => {
 /* ================= GET ACTIVE ================= */
 export const getActiveCategories = async () => {
   try {
-    const res = await api.get(`${BASE_URL}/active`)
-    console.log("getActiveCategories success", res.data)
+    const res = await api.get(`${BASE_URL}/getactiveCate/active`)
     return res.data
   } catch (err) {
-    console.error("getActiveCategories error", err)
+    console.error('ErrorGetActive',err)
     throw err
   }
 }
@@ -30,10 +28,9 @@ export const getActiveCategories = async () => {
 export const getInactiveCategories = async () => {
   try {
     const res = await api.get(`${BASE_URL}/inactive`)
-    console.log("getInactiveCategories success", res.data)
     return res.data
   } catch (err) {
-    console.error("getInactiveCategories error", err)
+    console.error('ErrorInactive',err)
     throw err
   }
 }
@@ -44,6 +41,7 @@ export const getCategoryById = async (id) => {
     const res = await api.get(`${BASE_URL}/${id}`)
     return res.data
   } catch (err) {
+    console.error('ErrorGetId',err)
     throw err
   }
 }
@@ -54,6 +52,7 @@ export const getCategoryByName = async (categoryName) => {
     const res = await api.get(`${BASE_URL}/name/${categoryName}`)
     return res.data
   } catch (err) {
+    console.error('ErrorCateName',err)
     throw err
   }
 }
@@ -61,39 +60,34 @@ export const getCategoryByName = async (categoryName) => {
 /* ================= CHECK EXISTS ================= */
 export const checkCategoryExists = async (name) => {
   try {
-    const res = await api.get(`${BASE_URL}/exists`, {
-      params: { name },
-    })
+    const res = await api.get(`${BASE_URL}/exists`, { params: { name } })
     return res.data // true | false
   } catch (err) {
+    console.error('ErrorCheck',err)
     throw err
   }
 }
 
 /* ================= CREATE CATEGORY ================= */
-export const createCategory = async (categoryName) => {
+export const createCategory = async (categoryName ) => {
   try {
-    const res = await api.post(BASE_URL, {
-      categoryName,
-    })
-    console.log("createCategory success", res.data)
-    return res.data
+    const res = await api.post(`${BASE_URL}/create`, { categoryName });
+    return res.data;
   } catch (err) {
-    console.error("createCategory error", err)
-    throw err
+    console.error('ErrorCreate', err);
+    throw err;
   }
 }
+
+
 
 /* ================= UPDATE CATEGORY ================= */
 export const updateCategory = async (id, categoryName) => {
   try {
-    const res = await api.put(`${BASE_URL}/${id}`, {
-      categoryName,
-    })
-    console.log("updateCategory success", res.data)
+    const res = await api.put(`${BASE_URL}/update/${id}`, { categoryName })
     return res.data
   } catch (err) {
-    console.error("updateCategory error", err)
+    console.error('ErrorUpt',err)
     throw err
   }
 }
@@ -101,11 +95,10 @@ export const updateCategory = async (id, categoryName) => {
 /* ================= DELETE CATEGORY ================= */
 export const deleteCategory = async (id) => {
   try {
-    const res = await api.delete(`${BASE_URL}/${id}`)
-    console.log("deleteCategory success", res.data)
+    const res = await api.delete(`${BASE_URL}/delete/${id}`)
     return res.data
   } catch (err) {
-    console.error("deleteCategory error", err)
+    console.error('ErrorDellete',err)
     throw err
   }
 }
@@ -114,10 +107,9 @@ export const deleteCategory = async (id) => {
 export const restoreCategory = async (id) => {
   try {
     const res = await api.patch(`${BASE_URL}/${id}/restore`)
-    console.log("restoreCategory success", res.data)
     return res.data
   } catch (err) {
-    console.error("restoreCategory error", err)
+    console.error('ErrorRétore',err)
     throw err
   }
 }

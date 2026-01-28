@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
+import { getAllProducts } from "../../../api/Product" 
 import "./ProductList.css"
 
 const ITEMS_PER_PAGE = 48
 
 const ProductList = () => {
-  const products = Array.from({ length: 200 })
+  const [products, setProducts] = useState([]) // dữ liệu từ BE
   const [page, setPage] = useState(1)
   const navigate = useNavigate()
 
@@ -16,7 +17,6 @@ const ProductList = () => {
   const getPages = (current, total) => {
     const pages = []
     const delta = 2
-
     const startPage = Math.max(2, current - delta)
     const endPage = Math.min(total - 1, current + delta)
 
@@ -31,6 +31,21 @@ const ProductList = () => {
     return pages
   }
 
+  /* ================= FETCH PRODUCTS ================= */
+  const fetchProducts = async () => {
+    try {
+      const data = await getAllProducts()
+      setProducts(data) // set dữ liệu thật
+    } catch (err) {
+      console.error("Lỗi tải sản phẩm:", err)
+    }
+  }
+
+  useEffect(() => {
+    fetchProducts()
+  }, [])
+
+  /* ================= SCROLL WHEN PAGE CHANGES ================= */
   useEffect(() => {
     window.scrollTo({ top: 500, behavior: "smooth" })
   }, [page])
@@ -41,32 +56,29 @@ const ProductList = () => {
 
         {/* GRID */}
         <div className="product-grid">
-          {list.map((_, i) => (
-            <div 
-              key={i} 
+          {list.map((product, i) => (
+            <div
+              key={product.id}
               className="product-card"
-              onClick={() => navigate(`/product/${start + i + 1}`)}
+              
+              onClick={() => navigate(`/product/${product.id}`)}
+              
             >
-
               <div className="product-image-wrap">
                 <div className="product-image">
                   <img
-                    src={`https://picsum.photos/400/400?random=${start + i}`}
-                    alt=""
+                    src={product.imageUrl || `https://picsum.photos/400/400?random=${start + i}`}
+                    alt={product.productName}
                   />
                 </div>
-                <span className="product-badge">-20%</span>
+                {product.discount && <span className="product-badge">-{product.discount}%</span>}
               </div>
 
               <div className="product-info">
-                <h3 className="product-title">
-                  Dép bánh mì YZ cao cấp mẫu {start + i + 1}
-                </h3>
-
-                <div className="product-price">71.200₫</div>
-                <div className="product-sold">Đã bán 371</div>
+                <h3 className="product-title">{product.productName}</h3>
+                <div className="product-price">{product.price?.toLocaleString()}₫</div>
+                <div className="product-sold">Đã bán {product.stockQuantity}</div>
               </div>
-
             </div>
           ))}
         </div>
