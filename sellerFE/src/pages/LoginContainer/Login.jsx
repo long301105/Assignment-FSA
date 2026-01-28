@@ -27,6 +27,11 @@ const Login = () => {
         loginData.password
       );
 
+          // Lưu token và thông tin user
+      localStorage.setItem("token", token);
+      localStorage.setItem("role", role);
+      localStorage.setItem("username", username);
+
       // Redirect theo role
       if (role === "ADMIN") {
         navigate("/admin");

@@ -76,8 +76,18 @@ const ProductDetail = () => {
         <div className="product-info-detail">
           <h1 className="product-name">{product.productName}</h1>
 
+          <div className="product-meta">
+            <div className="rating">
+              <span className="rating-score">4.5</span>
+              <span className="stars">★★★★★</span>
+            </div>
+            <span className="review-count">(125 đánh giá)</span>
+            <span className="sold-info">Đã bán 371</span>
+          </div>
+
           <div className="price-section">
             <div className="current-price">{product.price?.toLocaleString()}₫</div>
+            <div className="discount-percent">20%</div>
           </div>
 
           <div className="product-options">
@@ -112,20 +122,26 @@ const ProductDetail = () => {
               Mua ngay
             </button>
           </div>
+
+          <div className="product-guarantee">
+            <div className="guarantee-item">Đổi trả miễn phí trong 7 ngày</div>
+            <div className="guarantee-item">Bảo hành chính hãng 6 tháng</div>
+            <div className="guarantee-item">Giao hàng nhanh toàn quốc</div>
+          </div>
+
+          {/* Product Description */}
+          {product.description && (
+            <div className="product-description-section">
+              <h2 className="section-title">Mô tả sản phẩm</h2>
+              <div className="description-content">
+                {product.description.split('\n').map((line, index) => (
+                  <p key={index}>{line}</p>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Product Description */}
-      {product.description && (
-        <div className="product-description-section">
-          <h2 className="section-title">Mô tả sản phẩm</h2>
-          <div className="description-content">
-            {product.description.split('\n').map((line, index) => (
-              <p key={index}>{line}</p>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

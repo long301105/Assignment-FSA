@@ -1,8 +1,9 @@
 .product-detail-page {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px 40px;
   background: #fff;
+  min-height: 100vh;
 }
 
 /* Breadcrumb */
@@ -10,7 +11,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   font-size: 14px;
   color: #666;
 }
@@ -18,13 +19,15 @@
 .breadcrumb-link {
   background: none;
   border: none;
-  color: #0066cc;
+  color: #1a73e8;
   cursor: pointer;
   padding: 0;
+  font-size: 14px;
 }
 
 .breadcrumb-link:hover {
   text-decoration: underline;
+  color: #1557b0;
 }
 
 .breadcrumb-separator {
@@ -38,8 +41,8 @@
 /* Main Container */
 .product-detail-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 45% 55%;
+  gap: 50px;
   margin-bottom: 40px;
 }
 
@@ -54,10 +57,12 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .main-image img {
@@ -68,37 +73,41 @@
 
 .discount-badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #ff4444;
+  top: 12px;
+  left: 12px;
+  background: #ff4757;
   color: white;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 4px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
+  letter-spacing: 0.5px;
 }
 
 .thumbnail-images {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .thumbnail {
   aspect-ratio: 1;
-  border: 2px solid #eee;
-  border-radius: 6px;
+  border: 2px solid #e8e8e8;
+  border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.2s;
+  background: #fff;
 }
 
 .thumbnail:hover {
   border-color: #ff6b35;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .thumbnail.active {
   border-color: #ff6b35;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
 }
 
 .thumbnail img {
@@ -116,7 +125,7 @@
   font-size: 24px;
   font-weight: 600;
   color: #333;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
   line-height: 1.4;
 }
 
@@ -124,9 +133,9 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #eee;
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .rating {
@@ -137,12 +146,14 @@
 
 .rating-score {
   color: #ff6b35;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 16px;
 }
 
 .stars {
-  color: #ffaa00;
-  font-size: 14px;
+  color: #ffa41c;
+  font-size: 16px;
+  letter-spacing: 2px;
 }
 
 .review-count {
@@ -158,33 +169,36 @@
 /* Price Section */
 .price-section {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 15px;
-  padding: 20px;
-  background: #f5f5f5;
+  padding: 25px 20px;
+  background: #fafafa;
   border-radius: 8px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
+  border: 1px solid #f0f0f0;
 }
 
 .current-price {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
   color: #ff6b35;
+  letter-spacing: -0.5px;
 }
 
 .original-price {
-  font-size: 18px;
+  font-size: 20px;
   color: #999;
   text-decoration: line-through;
+  font-weight: 400;
 }
 
 .discount-percent {
   background: #ff6b35;
   color: white;
-  padding: 4px 10px;
+  padding: 6px 12px;
   border-radius: 4px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Product Options */
@@ -208,37 +222,40 @@
 .quantity-selector {
   display: flex;
   align-items: center;
-  border: 1px solid #ddd;
+  border: 1px solid #d9d9d9;
   border-radius: 4px;
   overflow: hidden;
+  background: #fff;
 }
 
 .qty-btn {
-  width: 35px;
-  height: 35px;
+  width: 40px;
+  height: 38px;
   border: none;
   background: #f5f5f5;
   cursor: pointer;
   font-size: 18px;
   transition: all 0.2s;
+  color: #333;
 }
 
 .qty-btn:hover:not(:disabled) {
-  background: #e0e0e0;
+  background: #e8e8e8;
 }
 
 .qty-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .qty-input {
-  width: 60px;
-  height: 35px;
+  width: 70px;
+  height: 38px;
   border: none;
   text-align: center;
   font-size: 16px;
   font-weight: 600;
+  background: #fff;
 }
 
 .stock-info {
@@ -251,53 +268,61 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 .btn-add-cart,
 .btn-buy-now {
-  padding: 15px 30px;
+  padding: 16px 30px;
   border: none;
   border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
+  text-transform: none;
 }
 
 .btn-add-cart {
   background: white;
   color: #ff6b35;
   border: 2px solid #ff6b35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .btn-add-cart:hover {
   background: #fff5f2;
+  border-color: #ff5522;
 }
 
 .btn-buy-now {
   background: #ff6b35;
   color: white;
+  border: 2px solid #ff6b35;
 }
 
 .btn-buy-now:hover {
   background: #ff5522;
-  transform: translateY(-2px);
+  border-color: #ff5522;
+  transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
 }
 
 /* Product Guarantee */
 .product-guarantee {
-  background: #f9f9f9;
-  padding: 20px;
-  border-radius: 8px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 .guarantee-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 12px;
   font-size: 14px;
   color: #333;
 }
@@ -307,32 +332,43 @@
 }
 
 .guarantee-item .icon {
-  color: #4caf50;
+  color: #52c41a;
   font-weight: 700;
   font-size: 18px;
+}
+
+.guarantee-item::before {
+  content: '✓';
+  color: #52c41a;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
 }
 
 /* Description Section */
 .product-description-section {
   background: #fff;
-  padding: 30px;
-  border-radius: 8px;
-  border: 1px solid #eee;
-  margin-bottom: 40px;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  margin-top: 30px;
+  margin-bottom: 0;
 }
 
 .section-title {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #ff6b35;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8e8e8;
+  color: #333;
 }
 
 .description-content {
   line-height: 1.8;
   color: #555;
   white-space: pre-line;
+  font-size: 14px;
 }
 
 .description-content p {
