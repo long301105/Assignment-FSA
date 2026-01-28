@@ -19,5 +19,13 @@ const ProductDetai= ({ children }) => {
   );
 };
 
+const CategoryPage= ({ children }) => {
+  return (
+    <>
+      <Header /> 
+      <main>{children}</main>
+    </>
+  );
+};
 export default SearchLayout;
 

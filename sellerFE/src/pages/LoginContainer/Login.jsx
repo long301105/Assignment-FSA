@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../api/authService";
-import { jwtDecode } from "jwt-decode";
 import "./Login.css";
 
 const Login = () => {
@@ -22,7 +21,7 @@ const Login = () => {
   setLoading(true);
 
     try {
-      const { token, role, username } = await login(
+      const {role} = await login(
         loginData.username,
         loginData.password
       );

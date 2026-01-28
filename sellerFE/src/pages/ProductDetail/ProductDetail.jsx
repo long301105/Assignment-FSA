@@ -18,7 +18,7 @@ const ProductDetail = () => {
         const data = await getProductById(id); // dữ liệu thật từ BE
         setProduct(data);
       } catch (err) {
-        setError('Không tìm thấy sản phẩm.');
+        setError('Không tìm thấy sản phẩm.',err);
       } finally {
         setLoading(false);
       }

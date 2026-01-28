@@ -49,6 +49,13 @@ const AdminProducts = () => {
   const [categories, setCategories] = useState([])
 
   const [form] = Form.useForm()
+  const [pagination, setPagination] = useState({
+    current: 1,
+    pageSize: 10,
+  })
+  useEffect(() => {
+    setPagination(prev => ({ ...prev, current: 1 }))
+  }, [searchText])
 
   /* ================= FETCH ================= */
   const fetchProducts = async () => {
@@ -264,8 +271,22 @@ const AdminProducts = () => {
           dataSource={filteredProducts}
           columns={columns}
           rowKey="id"
-          pagination={false}
+          pagination={{
+            current: pagination.current,
+            pageSize: pagination.pageSize,
+            total: filteredProducts.length,
+            showSizeChanger: true,
+            pageSizeOptions: [10, 20, 50, 100],
+            showTotal: (total) => `Tổng ${total} sản phẩm`,
+            onChange: (page, pageSize) => {
+              setPagination({
+                current: page,
+                pageSize,
+              })
+            },
+          }}
         />
+
       )}
 
       {/* ================= MODAL ================= */}

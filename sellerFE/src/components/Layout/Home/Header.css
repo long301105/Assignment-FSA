@@ -123,6 +123,7 @@
   display: flex;
   gap: 12px;
   font-size: 12px;
+  text-align:right;
 }
 
 .search-suggest span {

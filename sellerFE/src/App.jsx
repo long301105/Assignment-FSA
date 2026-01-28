@@ -8,6 +8,8 @@ import AdminCategory from './pages/AdminContainer/AdminCategory';
 import ProductDetail from './pages/ProductDetail/ProductDetail';
 import SearchResult from './pages/HomeContainer/sections/SearchResult';
 import SearchLayout from './components/Layout/Home/HeaderContainer';
+import ProtectedRoute from './components/Sercurity/ProtectedRoute';
+import CategoryPage from './pages/HomeContainer/sections/CategoryPage';
 
 
 function App() {
@@ -21,11 +23,14 @@ function App() {
         <Route path="/register" element={<Register />} />
          <Route 
           path="/search"element={<SearchLayout><SearchResult /></SearchLayout>} />
-        <Route path="/admin" element={<AdminLayout/>} >
+          <Route path="/category/:id" element={<SearchLayout><CategoryPage/></SearchLayout>}/>
+          
+        <Route path="/admin" element={  <ProtectedRoute><AdminLayout/></ProtectedRoute>} >
           <Route path="product" element={<AdminProducts />} />
           <Route path="category" element={<AdminCategory />} />
         </Route>
       </Routes>
+      
     </Router>
   );
 }
