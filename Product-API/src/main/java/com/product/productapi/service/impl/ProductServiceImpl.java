@@ -55,10 +55,10 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse createProduct(ProductRequest request, MultipartFile image) throws IOException {
 
         Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy danh mục!"));
 
         if(Boolean.TRUE.equals(category.getIsDeleted())) {
-            throw new AppException(HttpStatus.BAD_REQUEST, "Category is deleted!");
+            throw new AppException(HttpStatus.BAD_REQUEST, "Danh mục đã bị xoá!");
         }
 
 
@@ -85,7 +85,7 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse updateProduct(Long id, UpdateProductRequest request, MultipartFile image) throws IOException {
 
         Product existing = productRepository.findByIdAndStatusTrue(id)
-                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm cần cập nhật"));
 
         existing.setProductName(request.getProductName());
         existing.setPrice(request.getPrice());
@@ -99,7 +99,7 @@ public class ProductServiceImpl implements ProductService {
 
         if (request.getCategoryId() != null) {
             Category category = categoryRepository.findById(request.getCategoryId())
-                    .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
+                    .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy danh mục"));
             existing.setCategory(category);
         }
 
@@ -110,7 +110,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public void deleteProduct(Long id) {
         Product product = productRepository.findByIdAndStatusTrue(id)
-                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Product not found"));
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy sản phẩm cần xoá"));
 
         product.setStatus(false);
         productRepository.save(product);
@@ -133,7 +133,7 @@ public class ProductServiceImpl implements ProductService {
                         .toList();
             }
         }else{
-            throw new AppException(HttpStatus.NOT_FOUND, "Category not found");
+            throw new AppException(HttpStatus.NOT_FOUND, "Không tìm thấy danh mục");
         }
         return null;
     }
