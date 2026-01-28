@@ -1,9 +1,12 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { getProductById } from '../../api/Product'; // API thật
+import { message } from "antd"
+import { addCart } from "../../api/Cart"
+import { getProductById } from '../../api/Product'; 
+import Footer from '../../components/Layout/Home/Footer';
 import './ProductDetail.css';
 
-const ProductDetail = () => {
+const ProductDetail = ({ fetchCart }) => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [product, setProduct] = useState(null);
@@ -35,11 +38,15 @@ const ProductDetail = () => {
     }
   };
 
-  const handleAddToCart = () => {
-    if (!product) return;
-    console.log('Thêm vào giỏ hàng:', { productId: product.id, name: product.productName, quantity });
-    alert(`Chức năng thêm ${quantity} sản phẩm vào giỏ hàng sẽ được kết nối API sau.`);
-  };
+  const handleAddToCart = async () => {
+    try {
+      await addCart(product.id, quantity)
+      await fetchCart()
+      message.success("Đã thêm vào giỏ hàng 🛒")
+    } catch (e) {
+      message.error("Thêm giỏ hàng thất bại",e)
+    }
+  }
 
   const handleBuyNow = () => {
     if (!product) return;
@@ -126,7 +133,9 @@ const ProductDetail = () => {
           </div>
         </div>
       )}
+      <Footer />
     </div>
+    
   );
 };
 

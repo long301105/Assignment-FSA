@@ -54,7 +54,7 @@ const Login = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form onSubmit={handleLoginSubmit} className="auth-form">
-            <h1>Log In </h1>
+            <h1>Đăng Nhập </h1>
 
             {error && <p className="auth-error">{error}</p>}
 
@@ -84,16 +84,16 @@ const Login = () => {
               className="auth-submit-btn"
               disabled={loading}
             >
-              {loading ? "Log in..." : "LOG IN"}
+              {loading ? "Đang Đăng Nhập.." : "Đăng Nhập"}
             </button>
           </form>
         </div>
 
         <div className="auth-left">
-          <h1>Hello, Friend!</h1>
-          <p>Register with your personal details to use all of our site features</p>
+          <h1>Xin Chào Bạn!</h1>
+          <p>Hãy Đang kí WebSide Của Chúng Tôi Để </p>
           <Link to="/register">
-            <button className="auth-switch-btn">SIGN UP</button>
+            <button className="auth-switch-btn">Đăng Ký</button>
           </Link>
         </div>
       </div>

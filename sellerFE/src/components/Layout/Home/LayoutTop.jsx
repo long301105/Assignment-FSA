@@ -4,7 +4,7 @@ import Promo from './Promo'
 const LayoutTop = () => {
   return (
     <section className="bg-[#fdf6ee]">
-      <Header />
+      {/* <Header /> */}
       <Promo />
     </section>
   )

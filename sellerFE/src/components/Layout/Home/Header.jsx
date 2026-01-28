@@ -1,14 +1,17 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Badge, Button} from "antd"
+import { ShoppingCartOutlined } from "@ant-design/icons"
 import Container from "../../Layout/Home/Container"
 import "./header.css"
 
-const Header = () => {
+const Header = ({ onOpenCart, cart  }) => {
   const navigate = useNavigate() 
 
   const [search, setSearch] = useState("")
   const user = JSON.parse(localStorage.getItem("user"))
   const role = user?.role
+  
 
   const handleLogout = () => {
     localStorage.removeItem("token")
@@ -116,7 +119,13 @@ const Header = () => {
           </div>
 
           {/* CART */}
-          <div className="cart">🛒</div>
+              <Badge count={cart?.totalItems || 0} showZero>
+                <Button
+                  type="text"
+                  icon={<ShoppingCartOutlined />}
+                  onClick={onOpenCart}
+                />
+              </Badge>
         </Container>
       </div>
     </header>
