@@ -36,6 +36,6 @@ public class Product {
    private Category category;
 
     @Column(nullable = false)
-    private Boolean deleted = false;
+    private Boolean status = true;
 
 }

@@ -3,18 +3,27 @@ package com.product.productapi.service.impl;
 import com.product.productapi.dto.request.CategoryRequest;
 import com.product.productapi.dto.response.CategoryResponse;
 import com.product.productapi.entity.Category;
+import com.product.productapi.exceptions.AppException;
 import com.product.productapi.repository.CategoryRepository;
+import com.product.productapi.repository.ProductRepository;
 import com.product.productapi.service.CategoryService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository categoryRepository;
+    @Autowired
+    CategoryRepository categoryRepository;
+
+    @Autowired
+    ProductRepository productRepo;
 
     @Override
     public CategoryResponse getCategoryById(Long id) {
@@ -62,13 +71,17 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryResponse deleteCategory(Long id) {
-        return categoryRepository.findById(id)
-                .map(category -> {
-                    category.setIsDeleted(true);
-                    Category updatedCategory = categoryRepository.save(category);
-                    return CategoryResponse.fromEntity(updatedCategory);
-                })
-                .orElse(null);
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found"));
+
+        boolean hasProduct = productRepo.existsByCategory_IdAndStatusTrue(id);
+
+        if(hasProduct) {
+            throw new AppException(HttpStatus.CONFLICT,"Cannot delete category because it still contains products");
+        }
+        category.setIsDeleted(true);
+        Category updatedCategory = categoryRepository.save(category);
+        return CategoryResponse.fromEntity(updatedCategory);
     }
 
 

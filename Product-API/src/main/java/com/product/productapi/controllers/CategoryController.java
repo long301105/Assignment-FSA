@@ -27,7 +27,7 @@ public class CategoryController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/name/{categoryName}")
+    @GetMapping("/name")
     public ResponseEntity<CategoryResponse> getCategoryByName(@PathVariable String categoryName) {
         CategoryResponse response = categoryService.getCategoryByName(categoryName);
         if (response == null) {
