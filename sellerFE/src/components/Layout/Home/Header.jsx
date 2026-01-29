@@ -60,16 +60,26 @@ const Header = ({ onOpenCart, cart  }) => {
               Thông báo
             </a> */}
 
-            {!role && (
-              <>
-                <a onClick={() => navigate("/register")} style={{ cursor: "pointer" }}>
-                  Đăng ký
-                </a>
-                <a onClick={() => navigate("/login")} style={{ cursor: "pointer" }}>
-                  Đăng nhập
-                </a>
-              </>
-            )}
+            <a onClick={() => navigate("/login")} style={{ cursor: "pointer" }}>
+              Đăng nhập
+            </a>
+          </>
+          
+        )}
+        {role && (
+          <>
+          <a onClick={() => navigate("/profile")} style={{ cursor: "pointer" }}>
+            Hồ Sơ 
+          </a>
+          <a onClick={handleLogout} style={{ cursor: "pointer" }}>
+          Đăng xuất
+          </a>
+          </>
+        
+        )}
+      </div>
+    </Container>
+  </div>
 
             {role && (
               <a onClick={handleLogout} style={{ cursor: "pointer" }}>
