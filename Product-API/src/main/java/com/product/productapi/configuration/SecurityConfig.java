@@ -15,22 +15,22 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
-
         @Autowired
         JwtAuthenticationFilter jwtAuthenticationFilter;
-
-
 
         @Bean
         public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
                 http
-                                .cors(cors -> {})
+                                .cors(cors -> {
+                                })
                                 .csrf(csrf -> csrf.disable())
                                 .authorizeHttpRequests(auth -> auth
                                                 .requestMatchers("/api/auth/**",
                                                                 "/swagger-ui/**",
                                                                 "/v3/api-docs/**",
-                                                                "/api/v1/products/**")
+                                                                "/api/v1/products/**",
+                                                                "/api/v1/categories/**")
+
                                                 .permitAll()
                                                 .requestMatchers("/api/users/**").hasRole("USER")
                                                 .anyRequest().authenticated())

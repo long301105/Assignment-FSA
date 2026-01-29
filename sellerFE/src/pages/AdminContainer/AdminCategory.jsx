@@ -29,6 +29,15 @@ const AdminCategory = () => {
   const [activeTab, setActiveTab] = useState("active")
 
   const [form] = Form.useForm()
+  const [pagination, setPagination] = useState({
+    current: 1,
+    pageSize: 20,
+  })
+  useEffect(() => {
+    setPagination(prev => ({ ...prev, current: 1 }))
+    fetchCategories()
+  }, [activeTab])
+
 
   /* ================= LOAD DATA ================= */
   const fetchCategories = async () => {
@@ -172,7 +181,22 @@ const AdminCategory = () => {
         columns={columns}
         dataSource={categories}
         loading={loading}
+        pagination={{
+          current: pagination.current,
+          pageSize: pagination.pageSize,
+          total: categories.length,
+          showSizeChanger: true,
+          pageSizeOptions: [5, 10, 20, 50],
+          showTotal: (total) => `Tổng ${total} danh mục`,
+          onChange: (page, pageSize) => {
+            setPagination({
+              current: page,
+              pageSize: pageSize,
+            })
+          },
+        }}
       />
+
 
       {/* ================= MODAL ================= */}
       <Modal

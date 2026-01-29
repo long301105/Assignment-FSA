@@ -56,7 +56,7 @@ public class CategoryServiceImpl implements CategoryService {
             if (!existingCategory.getIsDeleted()) {
                 throw new AppException(HttpStatus.CONFLICT, "Category already exists with name: " + categoryRequest.getCategoryName());
             }
-            // Restore deleted category
+
             existingCategory.setIsDeleted(false);
             return CategoryResponse.fromEntity(categoryRepository.save(existingCategory));
         }
@@ -79,7 +79,7 @@ public class CategoryServiceImpl implements CategoryService {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Category not found with id: " + id));
 
-        // Check if another category with the same name exists
+
         Category existingCategory = categoryRepository.findByCateName(categoryRequest.getCategoryName());
         if (existingCategory != null && !existingCategory.getId().equals(id)) {
             throw new AppException(HttpStatus.CONFLICT, "Category already exists with name: " + categoryRequest.getCategoryName());

@@ -69,12 +69,12 @@ const Register = () => {
       <div className="auth-card">
         <div className="auth-right">
           <form className="auth-form" onSubmit={handleSubmit}>
-            <h1>Create Account</h1>
+            <h1>Tạo Tài Khoảng</h1>
 
             <input
               type="text"
               name="fullname"
-              placeholder="Full name"
+              placeholder="Họ Và Tên"
               value={formData.fullname}
               onChange={handleChange}
               required
@@ -83,7 +83,7 @@ const Register = () => {
             <input
               type="text"
               name="username"
-              placeholder="User Name"
+              placeholder="Tên Người Dùng"
               value={formData.username}
               onChange={handleChange}
               required
@@ -100,7 +100,7 @@ const Register = () => {
             <input
               type="tel"
               name="phone"
-              placeholder="Phone (VN)"
+              placeholder="Số Điện Thoại(VN)"
               value={formData.phone}
               onChange={handleChange}
               required
@@ -109,7 +109,7 @@ const Register = () => {
             <input
               type="password"
               name="password"
-              placeholder="Password"
+              placeholder="Mật Khẩu"
               value={formData.password}
               onChange={handleChange}
               required
@@ -120,16 +120,16 @@ const Register = () => {
               className="auth-submit-btn"
               disabled={loading}
             >
-              {loading ? "SIGNING UP..." : "SIGN UP"}
+              {loading ? "Đang Đăng Kí..." : "Đăng Kí"}
             </button>
           </form>
         </div>
 
         <div className="auth-left">
-          <h1>Welcome Back!</h1>
-          <p>To keep connected with us please login with your personal info</p>
+          <h1>Xin Chào Bạn!</h1>
+          <p>Xin Hãy Điền Đầy Đủ Các Thông Tin Sau Để Tạo Tài Khoảng</p>
           <Link to="/login">
-            <button className="auth-switch-btn">SIGN IN</button>
+            <button className="auth-switch-btn">Đăng Nhập</button>
           </Link>
         </div>
       </div>

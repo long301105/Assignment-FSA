@@ -34,7 +34,7 @@ const SearchResult = () => {
 
   const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
   const start = (page - 1) * ITEMS_PER_PAGE;
-  const list = products.slice(start, start + ITEMS_PER_PAGE);
+//   const list = products.slice(start, start + ITEMS_PER_PAGE);
   
 
   const getPages = (current, total) => {

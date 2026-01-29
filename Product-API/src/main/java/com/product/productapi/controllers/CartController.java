@@ -21,15 +21,8 @@ public class CartController {
 
     private Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            throw new AppException(HttpStatus.UNAUTHORIZED, "Bạn cần đăng nhập để sử dụng giỏ hàng");
-        }
         String userIdStr = (String) authentication.getPrincipal();
-        try {
-            return Long.parseLong(userIdStr);
-        } catch (NumberFormatException e) {
-            throw new AppException(HttpStatus.UNAUTHORIZED, "Token không hợp lệ");
-        }
+        return Long.parseLong(userIdStr);
     }
 
     @PostMapping("/add")
