@@ -2,6 +2,7 @@ import api from "./axios";
 import { jwtDecode } from 'jwt-decode';
 const BASE_URL = '/auth';
 
+
 export const getAuthStatus = () => {
   const token = localStorage.getItem("token");
 
@@ -83,4 +84,9 @@ export const login = async (username, password) => {
 
   return { token, role, username: uname };
 };
+
+
+
+
+
 

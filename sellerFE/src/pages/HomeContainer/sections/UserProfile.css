@@ -1,0 +1,187 @@
+/* Page */
+.profile-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card */
+.profile-card {
+  width: 100%;
+  max-width: 720px;
+  background: #fff;
+  padding: 30px 40px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Title */
+.profile-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.profile-subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+/* Form layout */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Row */
+.profile-row {
+  display: flex;
+  align-items: center;
+}
+
+/* Label */
+.profile-label {
+  width: 150px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Input */
+.profile-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d5d5d5;
+  border-radius: 2px;
+  font-size: 14px;
+  background-color: #fdfdfd;
+  cursor: default;
+}
+
+.profile-input:focus {
+  outline: none;
+  border-color: #ee4d2d;
+}
+
+/* Actions */
+.profile-actions {
+  margin-top: 30px;
+  padding-left: 150px;
+}
+
+.profile-btn {
+  background-color: #ee4d2d;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  font-size: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.profile-btn:hover {
+  background-color: #e04325;
+}
+
+/* Loading */
+.profile-loading {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+/* ===== Account Card ===== */
+.account-card {
+  background: #fff;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.account-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.account-badge {
+  display: inline-block;
+  font-size: 12px;
+  color: #ee4d2d;
+  border: 1px solid #ee4d2d;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* ===== Progress ===== */
+.progress-box {
+  text-align: left;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ee4d2d, #ff7337);
+}
+
+.progress-text {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #666;
+}
+
+/* ===== Info Card ===== */
+.info-card {
+  background: #fff;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  font-size: 13px;
+}
+
+.info-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  margin: 4px 0;
+  color: #555;
+}
+
+.info-card.muted {
+  background: #fafafa;
+}
