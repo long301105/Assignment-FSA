@@ -86,14 +86,15 @@ export const deleteProduct = async (id) => {
 }
 
 /* ================= SEARCH PRODUCT ================= */
-export const searchProducts = async (id) => {
+export const searchProducts = async (name) => {
   try {
-    const res = await api.get(`${BASE_URL}/${id}`, {
-      params: {id},
+    const res = await api.get(`${BASE_URL}/search`, {
+      params: {name},
     })
+    console.log('SuccessSearchingProduct',res.data)
     return res.data
   } catch (err) {
-    // ko cần console tại này fe lo được
+    console.log('CantSearchProduct',err)
     throw err
   }
 }

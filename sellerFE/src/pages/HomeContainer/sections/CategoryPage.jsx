@@ -5,7 +5,7 @@ import Footer from "../../../components/Layout/Home/Footer"
 import "./CategoryPage.css"
 
 const CategoryPage = () => {
-  const { id } = useParams()          // /category/:id
+  const { id } = useParams()   
   const navigate = useNavigate()
 
   const [category, setCategory] = useState(null)

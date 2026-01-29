@@ -1,21 +1,17 @@
-import { useState } from "react"
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
-
+import { useState} from "react"
+import { BrowserRouter as Router, Routes, Route} from "react-router-dom"
 import { getAllCart } from "./api/Cart"
-
 import Home from "./pages/HomeContainer/Home"
 import ProductDetail from "./pages/ProductDetail/ProductDetail"
 import SearchResult from "./pages/HomeContainer/sections/SearchResult"
 import CategoryPage from "./pages/HomeContainer/sections/CategoryPage"
-
+import { message } from "antd"
 import Login from "./pages/LoginContainer/Login"
 import Register from "./pages/RegisterContainer/Register"
-
 import AdminLayout from "./pages/AdminContainer/AdminLayout"
 import AdminProducts from "./pages/AdminContainer/AdminProduct"
 import AdminCategory from "./pages/AdminContainer/AdminCategory"
 import ProtectedRoute from "./components/Sercurity/ProtectedRoute"
-
 import SearchLayout from "./components/Layout/Home/HeaderContainer"
 import Cart from "./pages/HomeContainer/sections/Cart"
 
@@ -33,6 +29,12 @@ function App() {
   }
 
   const handleOpenCart = async () => {
+    const user = localStorage.getItem("user")
+
+    if (!user) {
+      message.warning("Vui lòng đăng nhập để xem giỏ hàng")
+      return
+    }
     await fetchCart()
     setOpenCart(true)
   }

@@ -39,6 +39,15 @@ const ProductDetail = ({ fetchCart }) => {
   };
 
   const handleAddToCart = async () => {
+    const user = localStorage.getItem("user")
+
+    if (!user) {
+      message.warning("Vui lòng đăng nhập để thêm vào giỏ hàng")
+      setTimeout(() => {
+        navigate("/login")
+      }, 1200)
+      return
+    }
     try {
       await addCart(product.id, quantity)
       await fetchCart()
@@ -51,7 +60,7 @@ const ProductDetail = ({ fetchCart }) => {
   const handleBuyNow = () => {
     if (!product) return;
     console.log('Mua ngay:', { productId: product.id, name: product.productName, quantity });
-    alert(`Chức năng mua ngay ${quantity} sản phẩm sẽ được kết nối API sau.`);
+    message.success(`Thanh Toán Của bạn đã ghi nhận`);
   };
 
   if (loading) return <div>Đang tải sản phẩm...</div>;

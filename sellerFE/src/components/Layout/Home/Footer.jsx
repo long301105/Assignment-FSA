@@ -29,9 +29,9 @@ const Footer = () => {
         <div className="footer-column">
           <h4>LIÊN HỆ</h4>
           <ul>
-            <li>Email: support@store.com</li>
+            <li>Email: SMall@store.com</li>
             <li>Hotline: 0909 000 000</li>
-            <li>Địa chỉ: Đà Nẵng</li>
+            <li>Địa chỉ: Hồ CHí Minh</li>
           </ul>
         </div>
 

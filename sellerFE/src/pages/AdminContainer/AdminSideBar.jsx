@@ -23,39 +23,39 @@ const AdminSidebar = () => {
         { name: "Danh Mục", path: "/admin/category", icon: <Zap size={18} /> },
       ]
     },
-    {
-      type: "folder",
-      name: "Quản lý người dùng",
-      icon: <Users size={20} />,
-      items: [
-        { name: "Người dùng", path: "###", icon: <Users size={18} /> },
-      ]
-    },
-    {
-      type: "folder",
-      name: "Báo cáo & Đánh giá",
-      icon: <BarChart3 size={20} />,
-      items: [
-        { name: "Quản lý báo cáo", path: "###", icon: <BarChart3 size={18} /> },
-        { name: "Đánh giá người dùng", path: "###", icon: <FileText size={18} /> },
-      ]
-    },
-    {
-      type: "folder",
-      name: "Tài chính",
-      icon: <BarChart3 size={20} />,
-      items: [
-        { name: "Thống kê doanh thu", path: "###", icon: <BarChart3 size={18} /> },
-        { name: "Lịch sử giao dịch", path: "###", icon: <FileText size={18} /> },
-        { name: "Mã giảm giá", path: "###", icon: <Ticket size={18} /> },
-      ]
-    },
-    {
-      type: "item",
-      name: "Cấu hình hệ thống",
-      path: "/admin/system-configuration",
-      icon: <Settings size={20} />
-    },
+    // {
+    //   type: "folder",
+    //   name: "Quản lý người dùng",
+    //   icon: <Users size={20} />,
+    //   items: [
+    //     { name: "Người dùng", path: "###", icon: <Users size={18} /> },
+    //   ]
+    // },
+    // {
+    //   type: "folder",
+    //   name: "Báo cáo & Đánh giá",
+    //   icon: <BarChart3 size={20} />,
+    //   items: [
+    //     { name: "Quản lý báo cáo", path: "###", icon: <BarChart3 size={18} /> },
+    //     { name: "Đánh giá người dùng", path: "###", icon: <FileText size={18} /> },
+    //   ]
+    // },
+    // {
+    //   type: "folder",
+    //   name: "Tài chính",
+    //   icon: <BarChart3 size={20} />,
+    //   items: [
+    //     { name: "Thống kê doanh thu", path: "###", icon: <BarChart3 size={18} /> },
+    //     { name: "Lịch sử giao dịch", path: "###", icon: <FileText size={18} /> },
+    //     { name: "Mã giảm giá", path: "###", icon: <Ticket size={18} /> },
+    //   ]
+    // },
+    // {
+    //   type: "item",
+    //   name: "Cấu hình hệ thống",
+    //   path: "/admin/system-configuration",
+    //   icon: <Settings size={20} />
+    // },
   ];
 
   return (
@@ -65,7 +65,7 @@ const AdminSidebar = () => {
         <div className="logo-container">
           <div className="logo-icon">S</div>
           <div className="logo-text">
-            <h1>E-Com</h1>
+            <h1>S-Mall</h1>
             <p>Quản trị hệ thống</p>
           </div>
         </div>

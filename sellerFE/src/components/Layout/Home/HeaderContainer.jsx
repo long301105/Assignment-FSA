@@ -11,22 +11,6 @@ const SearchLayout = ({ children, onOpenCart, cart }) => {
     </>
   );
 };
-const ProductDetail= ({ children }) => {
-  return (
-    <>
-      
-      <main>{children}</main>
-      
-    </>
-  );
-};
 
-const CategoryPage= ({ children }) => {
-  return (
-    <>
-      <main>{children}</main>
-    </>
-  );
-};
 export default SearchLayout;
 

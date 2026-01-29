@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { searchProductsByCategory } from "../../../api/Product";
+import { searchProducts } from "../../../api/Product";
 import "./SearchResult.css"; 
 
 const ITEMS_PER_PAGE = 40; // Shopee thường hiện khoảng 40-50 sản phẩm
@@ -18,19 +18,22 @@ const SearchResult = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      setLoading(true);
+      setLoading(true)
       try {
-        const result = await searchProductsByCategory(keyword);
-        setProducts(result || []);
-        setPage(1);
+        const result = await searchProducts(keyword)
+        setProducts(result || [])
+        setPage(1)
       } catch (err) {
-        console.error(err);
+        console.error(err)
+        setProducts([])
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
-    if (keyword) fetchProducts();
-  }, [keyword]);
+    }
+
+    if (keyword) fetchProducts()
+  }, [keyword])
+
 
   const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
   const start = (page - 1) * ITEMS_PER_PAGE;

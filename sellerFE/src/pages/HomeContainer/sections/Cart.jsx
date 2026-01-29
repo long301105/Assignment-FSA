@@ -37,6 +37,7 @@ const Cart = ({ open, onClose }) => {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("");
+  
 
   useEffect(() => {
     if (open) fetchCart()
@@ -95,6 +96,9 @@ const Cart = ({ open, onClose }) => {
       totalPrice: 0,
       totalItems: 0,
     })
+  }
+  const handleSubmit =() =>{
+    message.success("Đã ghi nhận thanh toán");
   }
 
   return (
@@ -204,7 +208,7 @@ const Cart = ({ open, onClose }) => {
                 <Button block>Xóa giỏ</Button>
               </Popconfirm>
 
-              <Button type="primary" danger block>
+              <Button type="primary" danger block onClick={handleSubmit}>
                 Thanh toán
               </Button>
             </Space>

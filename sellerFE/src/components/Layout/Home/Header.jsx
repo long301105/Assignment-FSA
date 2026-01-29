@@ -49,7 +49,7 @@ const Header = ({ onOpenCart, cart  }) => {
           <div className="top-right">
             <a
               style={{ cursor: "pointer" }}
-              onClick={() => navigate("https://chatgpt.com/")}
+              onClick={() => navigate("https://www.facebook.com/")}
             >
               Hổ Trợ
             </a>
