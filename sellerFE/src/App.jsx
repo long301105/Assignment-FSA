@@ -8,6 +8,8 @@ import AdminCategory from './pages/AdminContainer/AdminCategory';
 import ProductDetail from './pages/ProductDetail/ProductDetail';
 import SearchResult from './pages/HomeContainer/sections/SearchResult';
 import SearchLayout from './components/Layout/Home/HeaderContainer';
+import Profile from './pages/HomeContainer/sections/UserProfile';
+import ProfileLayout from './components/Layout/Home/ProfileLayout';
 
 
 function App() {
@@ -19,6 +21,7 @@ function App() {
         <Route path="/product/:id" element={<SearchLayout><ProductDetail /></SearchLayout>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/profile" element={<ProfileLayout><Profile /></ProfileLayout>} />
          <Route 
           path="/search"element={<SearchLayout><SearchResult /></SearchLayout>} />
         <Route path="/admin" element={<AdminLayout/>} >

@@ -60,9 +60,15 @@ const Header = ({ products }) => {
           
         )}
         {role && (
-        <a onClick={handleLogout} style={{ cursor: "pointer" }}>
+          <>
+          <a onClick={() => navigate("/profile")} style={{ cursor: "pointer" }}>
+            Hồ Sơ 
+          </a>
+          <a onClick={handleLogout} style={{ cursor: "pointer" }}>
           Đăng xuất
-        </a>
+          </a>
+          </>
+        
         )}
       </div>
     </Container>

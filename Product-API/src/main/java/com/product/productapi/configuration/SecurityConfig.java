@@ -33,7 +33,6 @@ public class SecurityConfig {
                                                                 "/api/v1/products/**")
                                                 .permitAll()
                                                 .requestMatchers("/api/users/**").hasRole("USER")
-                                                .requestMatchers("/api/admin/**").hasRole("ADMIN")
                                                 .anyRequest().authenticated())
                                 .sessionManagement(sessionManagement -> sessionManagement
                                                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
