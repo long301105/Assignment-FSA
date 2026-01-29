@@ -56,8 +56,7 @@ const Register = () => {
         const message =
           err.response?.data?.message ||
           err.response?.data?.error ||
-          "Đăng ký thất bại"
-
+          "Đăng ký Tài Khoảng Không Thành Vui Lòng Kiểm Tra Lại Tên Tài Có Thể Khoảng Bị Trùng"
         alert(message)
     } finally {
       setLoading(false)

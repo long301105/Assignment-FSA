@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getProfile } from "../../../api/userService";
 import "./UserProfile.css";
+import Footer from "../../../components/Layout/Home/Footer";
 
 const Profile = () => {
   const [profile, setProfile] = useState(null);
@@ -23,6 +24,7 @@ const Profile = () => {
   if (loading) return <div className="profile-loading">ĐANG TẢI...</div>;
 
   return (
+    <>
   <div className="profile-page">
     {/* Dummy LEFT */}
     <div className="profile-side">
@@ -59,7 +61,6 @@ const Profile = () => {
       </div>
 
       <div className="profile-actions">
-        <button className="profile-btn">Lưu</button>
       </div>
     </div>
 
@@ -78,8 +79,9 @@ const Profile = () => {
         <strong>Hôm nay</strong>
     </div>
     </div>
-
   </div>
+  <Footer/>
+  </>
 );
 
 };

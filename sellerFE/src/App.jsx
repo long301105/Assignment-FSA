@@ -14,6 +14,7 @@ import AdminCategory from "./pages/AdminContainer/AdminCategory"
 import ProtectedRoute from "./components/Sercurity/ProtectedRoute"
 import SearchLayout from "./components/Layout/Home/HeaderContainer"
 import Cart from "./pages/HomeContainer/sections/Cart"
+import Profile from "./pages/HomeContainer/sections/UserProfile"
 
 function App() {
   const [cart, setCart] = useState(null)
@@ -86,9 +87,18 @@ function App() {
           }
         />
 
+
         {/* AUTH */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route
+          path="/profile"
+          element={
+            <SearchLayout cart={cart} onOpenCart={handleOpenCart}>
+              <Profile/>
+            </SearchLayout>
+          }
+        />
 
         {/* ADMIN */}
         <Route
