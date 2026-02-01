@@ -56,7 +56,7 @@ deploy-to-vps:
       echo 'DB_ROOT_PASSWORD=$DB_ROOT_PASSWORD' >> .env && \
       echo 'DB_NAME=$DB_NAME' >> .env && \
       echo 'TOKEN_SECRET_KEY=$TOKEN_SECRET_KEY' >> .env && \
-      docker login -u $CI_REGISTRY_USER -p $CI_DEPLOY_TOKEN $CI_REGISTRY && \
+      docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY && \
       docker compose pull && \
       docker compose up -d"
   only:
