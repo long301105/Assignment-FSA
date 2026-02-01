@@ -93,7 +93,7 @@ const Header = ({ onOpenCart, cart }) => {
             {/* LOGO */}
             <div className="logo" onClick={() => navigate("/")}>
               <div className="logo-box">S</div>
-              <span>S Store</span>
+              <span></span>
             </div>
 
             {/* SEARCH */}
