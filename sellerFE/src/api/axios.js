@@ -1,10 +1,7 @@
 import axios from "axios";
 import { HTTP_ERROR_MESSAGES } from "./constants/httpErrors";
 
-// ===== BASE URL LOCAL (SPRING BOOT) =====
-const apiUrl =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) ||
-  "/api";
+const apiUrl = "/api";
 
 const api = axios.create({
   baseURL: apiUrl,
