@@ -1,17 +1,17 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Badge, Button} from "antd"
+import { Badge, Button } from "antd"
 import { ShoppingCartOutlined } from "@ant-design/icons"
 import Container from "../../Layout/Home/Container"
-import "./header.css"
+import "./Header.css"
 
-const Header = ({ onOpenCart, cart  }) => {
-  const navigate = useNavigate() 
+const Header = ({ onOpenCart, cart }) => {
+  const navigate = useNavigate()
 
   const [search, setSearch] = useState("")
   const user = JSON.parse(localStorage.getItem("user"))
   const role = user?.role
-  
+
 
   const handleLogout = () => {
     localStorage.removeItem("token")
@@ -25,7 +25,7 @@ const Header = ({ onOpenCart, cart  }) => {
     }
   }
 
-  
+
   const handleClickCategory = (category) => {
     console.log("CLICK CATEGORY:", category)
     navigate(`/category/${category.id}`)
@@ -68,19 +68,19 @@ const Header = ({ onOpenCart, cart  }) => {
                 <a onClick={() => navigate("/login")} style={{ cursor: "pointer" }}>
                   Đăng nhập
                 </a>
-                
+
               </>
             )}
 
             {role && (
               <>
-              <a onClick={handleLogout} style={{ cursor: "pointer" }}>
-                Đăng xuất
-              </a>
-              <a onClick={() => navigate("/profile")} style={{ cursor: "pointer" }}>
+                <a onClick={handleLogout} style={{ cursor: "pointer" }}>
+                  Đăng xuất
+                </a>
+                <a onClick={() => navigate("/profile")} style={{ cursor: "pointer" }}>
                   Hồ Sơ Người Dùng
                 </a>
-                </>
+              </>
             )}
           </div>
         </Container>
@@ -107,31 +107,31 @@ const Header = ({ onOpenCart, cart  }) => {
                 />
                 <button onClick={handleSearch}>🔍</button>
               </div>
-              </div>
+            </div>
 
-              {/*  SEARCH SUGGEST */}
-              <div className="search-suggest">
-                {suggestCategories.map((c) => (
-                  <span
-                    key={c.id}
-                    onClick={() => handleClickCategory(c)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    {c.name}
-                  </span>
-                ))}
-              </div>
-            
+            {/*  SEARCH SUGGEST */}
+            <div className="search-suggest">
+              {suggestCategories.map((c) => (
+                <span
+                  key={c.id}
+                  onClick={() => handleClickCategory(c)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {c.name}
+                </span>
+              ))}
+            </div>
+
           </div>
 
           {/* CART */}
-              <Badge count={cart?.totalItems || 0} showZero>
-                <Button
-                  type="text"
-                  icon={<ShoppingCartOutlined />}
-                  onClick={onOpenCart}
-                />
-              </Badge>
+          <Badge count={cart?.totalItems || 0} showZero>
+            <Button
+              type="text"
+              icon={<ShoppingCartOutlined />}
+              onClick={onOpenCart}
+            />
+          </Badge>
         </Container>
       </div>
     </header>
