@@ -3,9 +3,9 @@ spring:
     name: ${SPRING_APPLICATION_NAME:product-api}
 
   datasource:
-    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh
+    url: jdbc:mysql://root:dbHgXiclvXphqNYZYTcRwjpzYLQtPwsJ@mysql.railway.internal:3306/railway
     username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    password: dbHgXiclvXphqNYZYTcRwjpzYLQtPwsJ
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
